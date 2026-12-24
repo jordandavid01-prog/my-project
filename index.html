@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>The David Family Tree</title>
+<meta name="claude:search" content="An interactive family history of the David, Sokal, Wolf and Keller families, from Bukovina and Galicia to New York and Israel. Explore a zoomable fan chart, open people for their stories and sources, and browse photographs and documents, a timeline, a map, and a list of open research questions.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Instrument+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<main>
+<section id="v-tree" class="view"><svg id="fan" class="canvas" role="group" aria-label="Family fan chart"></svg></section>
+<section id="v-artifacts" class="view scrolls" hidden><div id="gal"></div></section>
+<section id="v-timeline" class="view scrolls" hidden><div id="tl"></div></section>
+<section id="v-places" class="view" hidden><svg id="map" class="canvas" role="group" aria-label="Map of family places"></svg><p class="credit">Outlines: Natural Earth. Borders are today’s.</p></section>
+<section id="v-summary" class="view scrolls" hidden><div id="sum"></div></section>
+</main>
+<h1 class="pill" id="brand"><button id="home">The David Family</button></h1>
+<div id="tr"><button class="pill" id="searchb">Search <kbd>⌘K</kbd></button><button class="pill round" id="add" aria-label="Add or correct something" title="Add or correct something">+</button></div>
+<nav class="pill" id="tabs" aria-label="Views"><a href="#tree">Tree</a><a href="#artifacts">Artifacts</a><a href="#timeline">Timeline</a><a href="#places">Places</a><a href="#summary">Summary</a></nav>
+<div id="tools"></div>
+<div id="key"></div>
+<div id="tip" hidden></div>
+<aside id="panel" hidden aria-label="Person"></aside>
+<dialog id="box" aria-label="Document viewer"></dialog>
+<dialog id="find" aria-label="Search"><input id="q" type="search" placeholder="Search people, places and documents" autocomplete="off"><div id="hits"></div></dialog>
+<dialog id="fix" aria-label="Add or correct something"></dialog>
+<script src="people.js"></script><script src="archive.js"></script><script src="app.js"></script>
+</body></html>

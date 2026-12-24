@@ -1,1 +1,13 @@
-# my-project
+# The David Family Tree
+
+An interactive family history: fan chart, people, photographs and documents, timeline, map and open research questions.
+
+It is a plain website with no build step. Serve the folder and open it:
+
+    python3 -m http.server
+
+- `people.js`: everyone in the tree, with stories, events and sources
+- `archive.js`: documents, places, open questions and records to search
+- `app.js`, `style.css`, `index.html`: the site itself
+- `img/`, `th/`, `face/`: pictures, thumbnails and portraits
+- `map.json`: map outlines from Natural Earth (public domain)
