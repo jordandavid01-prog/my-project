@@ -22,6 +22,7 @@ const GRADES={
  dkatz:{f:['Unresolved',LET,NEXTL],m:['Unresolved',LET,NEXTL]},mmkatz:{f:['Unresolved',LET,NEXTL]},
  dmoshe:{f:['Unresolved',LET+' His surname could not be read.',NEXTL],m:['Unresolved',LET,NEXTL]},dyoshel:{f:['Unresolved',LET,NEXTL]},
  shmuelk:{f:['Unresolved',LET,NEXTL],m:['Unresolved',LET,NEXTL]},
+ dmoshetaz:{f:['Unresolved',LET,NEXTL]},yosefm:{f:['Unresolved',LET,NEXTL],m:['Unresolved',LET+' That she was his mother is assumed.',NEXTL]},
  yehudak:{f:['Unresolved',LET+' The letter also makes him a son-in-law of R. Binyamin Slonik, who died about 1620. That is too early to be right as written.',NEXTL]},
  yoshel:{f:['Unresolved',LET,NEXTL],m:['Unresolved',LET,NEXTL]},dshach:{f:['Unresolved',LET,NEXTL]},
  yonah:{f:['Unresolved','From user-submitted trees online. The original sources have not been checked.',NEXTL]},shach:{f:['Unresolved','From user-submitted trees online. The original sources have not been checked.',NEXTL]},
@@ -43,6 +44,28 @@ const PROOFS=[
  {t:'Josef’s children were Sigmund, Saul, Samuel, Mendel and Jeanette',a:'deathnotice',c:'The five children, the widow, and the in-laws and grandchildren',w:['Death notice, 1923: “Dr. Sigmund Sokal, Saul Dawid, Samuel Dawid, Mendel Dawid, Jenette Fuhrmann, als Kinder”','Sam’s own key to the 1912 family portrait names the same five'],x:'Sigmund used his mother’s surname. The notice still counts him as a child.'},
  {t:'Gisella was the daughter of Naftali Sokal, and was born in Kolomyia',a:'gisella1933',c:'Entry 1651: parents “Naftalie Sokal, Reveca Sokal”',w:['Civil death record, Cernăuți, 1933, no. 1651: born “Kolomyja (Polonia) 10 Octombrie 1866”, parents “Naftalie Sokal, Reveca Sokal”, husband “Iosif David decedat”','Cemetery register, as quoted in the 2023 report: “Gitil bat Naftaly”'],x:'The notebook first says Gabriel, then crosses it out. The birthplace rests on this one record. Her mother stays Probable, because only this record names her.'},
  {t:'Miriam was the daughter of Tzvi Hirsh Wolf and Rivka Keller',a:'marcert',c:'The last line gives the bride’s parents',w:['Marriage certificate, 1931: “Brides parents--Hersch … Rebecca Keller”','Wedding invitation, 1931: “Mr. and Mrs. Tzvi Wolf”','Gravestone: מרים בת ר׳ צבי הערש, Miriam daughter of R. Tzvi Hersh'],x:'She is “Marion” on the certificate. The address, 751 East 5th Street, matches the bride’s address on the invitation.'}
+];
+// Everyone the Yichus letter names. [name, what the letter says, id in the tree or null, note]
+const LETTER=[
+ ['Shmuel Aharon','Father of Esther, son of R. Reuven Sokal','shmuela','The civil records of his likely grandsons use Saul Aron.'],
+ ['R. Reuven Sokal','“The famous”, son-in-law of R. Menachem Mendel Katz','reuven',''],
+ ['R. Menachem Mendel Katz','Son of R. Shmuel Katz, son-in-law of R. Moshe','mmkatz',''],
+ ['R. Shmuel Katz','Son of R. Yehuda Aryeh Katz','shmuelk',''],
+ ['R. Yehuda Aryeh Katz','Son of R. Yonah Nachum','yehudak',''],
+ ['R. Yonah Nachum','Brother of the Shach','yonah','A real person. His link to this family is not confirmed.'],
+ ['The Shach','Brother of Yonah Nachum, father-in-law of R. Meinish','shach','A real person. His link to this family is not confirmed.'],
+ ['R. Meinish','Son-in-law of the Shach','meinish',''],
+ ['R. Yoshel of Lwów','Son of R. Meinish','yoshel',''],
+ ['R. Moshe','Head of a rabbinical court, son-in-law of R. Yoshel','rmoshe','His surname and town could not be read.'],
+ ['R. Yosef','Son of R. Moshe, who took over his seat','yosefm',''],
+ ['R. Moshe, grandson of the Taz','Maternal grandfather of R. Shmuel Katz','rmoshetaz',''],
+ ['The Taz','Grandfather of that R. Moshe',null,'A real person. Not placed in the tree, because the letter skips the generation between them.'],
+ ['The Mas’at Binyamin','Father-in-law of R. Yehuda Aryeh Katz',null,'R. Binyamin Slonik, a real person who died about 1620. Not placed in the tree, because the dates do not fit.'],
+ ['R. Yaakov Sokal','Grandson of Shmuel Aharon, head of a court',null,'Not placed in the tree, because the letter does not name his parent. The town could not be read with confidence.'],
+ ['Yosef Friedman','Grandson of Shmuel Aharon, of Gwoździec near Kolomyia',null,'Not placed in the tree, because the letter does not name his parent. The surname is a guess.'],
+ ['Esther','Mother of Shalom Schwartz','esther','Probable. Hilda’s interview also names her.'],
+ ['Shalom Schwartz','Fanny’s father','shalom','His life is confirmed by other papers. His descent from the Sokals is probable.'],
+ ['Fanny (Tzipora) Sokal','Wrote the letter out','fanny','Confirmed as Sigmund’s wife by the 1923 notice.']
 ];
 // Not in the tree as fact. [claim, grade, why we think so, caution, what would settle it]
 const LEADS=[

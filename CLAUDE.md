@@ -31,10 +31,10 @@ An interactive family history shared by several relatives. Plain HTML, CSS and J
 Also: never merge two people because their names match, and never fill a gap with a guess. When sources disagree, keep both and use `QUESTIONS`. Write plainly, for relatives of all ages.
 
 ### Where it lives
-- `evidence.js`: `GRADES` (each link to a parent), `PROOFS`, `LEADS`, `CHECKED`.
+- `evidence.js`: `GRADES` (each link to a parent), `PROOFS`, `LEADS`, `LETTER`, `CHECKED`.
 - `conf` in `people.js` says what names a person, not whether the link is proven: `doc` a record or dated photograph, `idx` an index entry only, `rep` reported by the genealogist and not seen, `mem` family memory, `trad` the Yichus letter.
 - Links with no entry in `GRADES` are ungraded. Treat them as unproven.
-- The fan chart hides ancestors whose weakest link is Unresolved, until someone presses "Show unproven line".
+- Names from the Yichus letter are shown on the tree with a star and a dashed border, meaning "not confirmed lineage" (`conf:'trad'`). Keep that mark until a record confirms the link. `LETTER` lists everyone the letter names. "Hide unconfirmed" removes those whose weakest link is Unresolved.
 
 ## Checking a change
 - `node check.js` should print `lint []` and `grades []`.
