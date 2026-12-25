@@ -19,14 +19,25 @@ An interactive family history shared by several relatives. Plain HTML, CSS and J
 - A new document needs `img/<id>.jpg` and a thumbnail `th/<id>.jpg`. Portraits are in `face/`.
 
 ## Evidence rules
-- `conf`: `doc` = a record from the time, `mem` = family memory, `trad` = the handed-down lineage letter.
-- Every new fact needs a source in `src`. An index entry is not the original record, so say which one was seen.
-- Label guesses as guesses. When sources disagree, keep both and add or update an entry in `QUESTIONS`.
-- Never invent a name or date to fill a gap. Don't merge two people because their names match.
-- Write plainly, for relatives of all ages.
+1. No fact without a source. Never invent a record, archive reference or citation. If nobody has seen it, it is not a fact in the tree.
+2. Every link starts unproven. Grade each one Proven, Probable, Possible, Unresolved or Disproven, and say why. An index, its transcription and its image count as one source.
+3. Read the original image wherever one exists, not only the index. Quote the key words and save a crop as `img/crop-<id>.jpg`.
+4. Unproven candidates go in `LEADS`, with a claim, a caution and the record that would settle it.
+5. When a line stalls, widen out: siblings, witnesses, neighbours, the next town, a wider date range. Add those relatives too.
+6. Before saying "not found", record exactly what was searched in `CHECKED`: which register, which years, which spellings or pages.
+7. Work back one generation at a time. After each round, list the open slots and the best next record for each.
+8. When a link becomes Proven, add it to `PROOFS` and give the family a short proof brief.
+
+Also: never merge two people because their names match, and never fill a gap with a guess. When sources disagree, keep both and use `QUESTIONS`. Write plainly, for relatives of all ages.
+
+### Where it lives
+- `evidence.js`: `GRADES` (each link to a parent), `PROOFS`, `LEADS`, `CHECKED`.
+- `conf` in `people.js` says what names a person, not whether the link is proven: `doc` a record or dated photograph, `idx` an index entry only, `rep` reported by the genealogist and not seen, `mem` family memory, `trad` the Yichus letter.
+- Links with no entry in `GRADES` are ungraded. Treat them as unproven.
+- The fan chart hides ancestors whose weakest link is Unresolved, until someone presses "Show unproven line".
 
 ## Checking a change
-- `node check.js` should print `lint []`.
+- `node check.js` should print `lint []` and `grades []`.
 - Run `python3 -m http.server`, open the site, and click through the people you changed.
 
 ## Research notes

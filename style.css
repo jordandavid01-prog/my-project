@@ -66,3 +66,9 @@ dialog{border:0;padding:0;color:inherit}dialog::backdrop{background:#1a181480}
 #tl li{grid-template-columns:58px 12px minmax(0,1fr);gap:10px}#tl .yr{font-size:18px}#tl .cx .yr{font-size:15px}#tl li>button{grid-column:3;margin:-14px 0 22px}#tl li img{width:120px;height:90px}
 .hero,.find,.recs{grid-template-columns:minmax(0,1fr)}.find{padding:22px;gap:22px}.four button{padding:16px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.gr{display:inline-block;font:500 13px "Instrument Sans",sans-serif!important;border-radius:99px;padding:3px 11px;flex:none;justify-self:start;align-self:start;color:var(--ink)!important}.g0{background:#cfe3c4!important}.g1{background:#e3ead0!important}.g2{background:#f6e7bd!important}.g3{background:#ece9e0!important}.g4{background:#f0d0cb!important}
+.gl{border-top:1px solid var(--line);padding:10px 0}.gl p{margin:6px 0 0}
+.gt>div{display:grid;grid-template-columns:minmax(0,240px) 130px minmax(0,1fr);gap:6px 18px;border-top:1px solid var(--line);padding:13px 0}.gt b{font:400 18px/1.25 var(--serif)}.gt b small{display:block;font:14px "Instrument Sans",sans-serif;color:var(--mut)}.gt p{margin:0;max-width:66ch}.gt>div:not(:has(.gr)){grid-template-columns:minmax(0,240px) minmax(0,1fr) minmax(0,1fr)}
+.crop{display:block;padding:0;width:100%}.crop img{width:100%;border-radius:8px;border:1px solid var(--line)}#unp{padding:0 14px;min-height:42px;white-space:nowrap}
+@media(max-width:760px){.gt>div,.gt>div:not(:has(.gr)){grid-template-columns:minmax(0,1fr)}}
