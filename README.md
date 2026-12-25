@@ -10,4 +10,6 @@ It is a plain website with no build step. Serve the folder and open it:
 - `archive.js`: documents, places, open questions and records to search
 - `app.js`, `style.css`, `index.html`: the site itself
 - `img/`, `th/`, `face/`: pictures, thumbnails and portraits
+- `CLAUDE.md`: guide for anyone working on this with Claude
+- `check.js`: run `node check.js` to test the family links
 - `map.json`: map outlines from Natural Earth (public domain)
