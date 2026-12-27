@@ -95,7 +95,7 @@ function drawKin(k){
   ys.forEach(cy=>{const x0=x+W,x1=x+W+58;links.append(el('path',{class:'lnk',d:`M${x0} ${y+20}C${x0+30} ${y+20} ${x1-30} ${cy+20} ${x1} ${cy+20}`}))});return y};
  node(root,0)}
 function draw(){mode==='fan'?drawFan():drawKin(mode)}
-function fit(anim=true){const w=fan.clientWidth,h=fan.clientHeight;if(!w)return;let b=layer.getBBox();const pan=!$('#panel').hidden&&w>1000?430:0,mob=w<760;const pw=w-pan-(mob?16:60),ph=h-(mob?200:150);
+function fit(anim=true){const w=fan.clientWidth,h=fan.clientHeight;if(!w)return;let b=layer.getBBox();const pan=!$('#panel').hidden&&w>1000?430:0,mob=w<760;const pw=w-pan-(mob?16:60),ph=h-(mob?200:w<=1240?210:150);
  if(mode==='fan'&&mob){const k=.62;return(anim?pz.go:pz.set)(w/2,h*.62,k)}
  let k=Math.min(pw/b.width,ph/b.height,1.15);if(mode!=='fan')k=Math.max(k,mob?.6:.62);
  const x=k*b.width>pw?24-k*b.x:(w-pan)/2-k*(b.x+b.width/2),y=k*b.height>ph?100-k*b.y:(mob?76:70)+ph/2-k*(b.y+b.height/2);(anim?pz.go:pz.set)(x,y,k)}
