@@ -27,9 +27,9 @@ const GRADES={
  yehudak:{f:['Unresolved',LET+' The letter also makes him a son-in-law of R. Binyamin Slonik, who died about 1620. That is too early to be right as written.',NEXTL]},
  yoshel:{f:['Unresolved',LET,NEXTL],m:['Unresolved',LET,NEXTL]},dshach:{f:['Unresolved',LET,NEXTL]},
  yonah:{f:['Unresolved','From user-submitted trees online. The original sources have not been checked.',NEXTL]},shach:{f:['Unresolved','From user-submitted trees online. The original sources have not been checked.',NEXTL]},
- naftali:{f:['Proven',NOTICE,''],m:['Proven','He reported her death in 1933 and signed the record. The 1923 notice agrees.','']},
+ naftali:{f:['Proven',NOTICE,''],m:['Proven','His 1920 marriage record, read from the image, calls him the son of “Gittel Sokal”. He reported her death in 1933 and signed the record. The 1923 notice agrees.','']},
  saul:{f:['Proven',NOTICE,''],m:['Probable',NOTICEM,'His Kolomyia registration, in the Ancestry tree']},
- netti:{f:['Proven',NOTICE,''],m:['Probable',NOTICEM,'Her birth record']},
+ netti:{f:['Proven',NOTICE,''],m:['Probable','Her 1920 marriage record, read from the image, names her parents as Josel Dawid and Gitel, born Sokal. The 1923 notice agrees.','A saved copy of the page, to show the words here']},
  mendel:{f:['Proven',NOTICE,''],m:['Probable',NOTICEM,'His birth record']},
  hilda:{f:['Probable','The 1923 notice lists Hilda Sokal as a grandchild, and an index entry has her as a child of Dr. Sigmund Sokal.','Birth record, 1922, no. 86']},
  marta:{f:['Probable','The 1923 notice lists Martha Fuhrmann as a grandchild, and an index entry has her as a child of Dr. Israel Fuhrmann.','Birth record, 1921, no. 797']},
@@ -41,7 +41,7 @@ const GRADES={
  gabriel:{f:['Probable','The notebook calls him Gisella’s brother and his wife Sheindel Feige. His 1891 marriage record, read from the image, names that wife and says he was born in Kolomea, “Sohn des Naftali Sokal”. Gisella’s father had the same name and she was born in the same town. No record yet says outright that the two were brother and sister.','His birth record, Kolomyia, or Naftali’s death record'],m:['Probable','The same marriage record names his mother “Riwa”. Gisella’s death record has “Reveca”, another form of Rivka.','His birth record, Kolomyia']},
  esther:{f:['Probable','The Yichus letter says so. Her granddaughter Fanny wrote it out.','Esther’s death or marriage record']},
  shalom:{m:['Probable','The Yichus letter, written out by his daughter.','His death record, March 1937']},
- fanny:{f:['Probable','She names him as her father in the letter. No civil record has been seen.','Her marriage record, 1920, no. 257']}
+ fanny:{f:['Probable','She names him as her father in the letter. Her 1920 marriage record, read from the image, calls her the daughter of Schulim Schwarz and Czarna, born Menczel.','A saved copy of the page, to show the words here']}
 };
 // Links that passed. Each has a crop of the words relied on.
 const PROOFS=[
@@ -95,6 +95,6 @@ const CHECKED=[
  ['Kolomyia pages at JewishGen KehilaLinks','The surname-origins and resources pages.','The archives hold Jewish births for 1865 and later. No individual records there.'],
  ['Czernowitz death register, original pages (FamilySearch)','December 2026. Vol. XX, pages 185 and 190 only, for entry no. 85 of 1923.','Josef’s entry found and read. It does not name his parents. No other pages were searched.'],
  ['Czernowitz marriage register, original pages (FamilySearch)','December 2026. Vol. VII, images 661 and 667 only, for entry no. 33 of 1891.','Gabriel Sokal’s entry found and read. It names his parents. No other pages were searched.'],
- ['Czernowitz marriage registers, original pages (FamilySearch)','December 2026. Entries 1922 no. 370, 1924 no. 267 and 1928 no. 21.','The marriages of three sons of Jochevet and Nechemiah Zucker, found and read. All name both parents.'],
+ ['Czernowitz marriage registers, original pages (FamilySearch)','December 2026. Entries 1920 no. 114 and no. 257, 1922 no. 370, 1924 no. 267 and 1928 no. 21.','The marriages of Jeanette, of Sigmund, and of three sons of Jochevet and Nechemiah Zucker, found and read. Sigmund’s names only his mother. The others name both parents.'],
  ['Not checked yet','The other original registers at FamilySearch. JewishGen’s databases. The Czernowitz censuses of 1869, 1880 and 1890. The registers of Kolomyia, Gwoździec, Zastavna, Turka and Lutowiska. Yad Vashem.','A blank on this site says nothing about these.']
 ];
