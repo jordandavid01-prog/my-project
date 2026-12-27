@@ -128,8 +128,13 @@ const RECORDS=[
 ['JewishGen, Sadagura and Bukovina pages','Lists what survives for the villages. Coverage of Zastavna and Kuczurmik is not confirmed.','https://kehilalinks.jewishgen.org/sadgura/reischtoronto.html'],
 ['Gesher Galicia','Records and maps for Kolomyia, Gwoździec, Turka and Lutowiska, covering the Sokals, Wolfs, Kellers and Krupkas.','https://www.geshergalicia.org/'],
 ['Yad Vashem names database','For Rivka, Tzvi and Chaya Wolf, Mendel David, Natan Welkus and Aryeh Leib Welkus.','https://collections.yadvashem.org/en/names'],
+['Sam and Miriam’s letters, 1920 to 1973','Mel wrote in 2008 of hundreds of letters found in his parents’ apartment. Half were given to Hilda and half to Julius, who summarized only part of his share. Ask both families whether they still have them. One is in Gisella’s own hand.',null],
+['Moses Krupka’s headstone, Queens, New York','A Hecht cousin photographed it and wrote in 2009 that it gives another generation. Ask for the picture. It may name the oldest Krupka.',null],
+['The picture of Chaya Silver','The family notebook, p. 10, says “We have a picture!” beside the name of Lea David’s daughter. Nobody has identified it yet.',null],
+['Odd Fellows records, Bayard Taylor Lodge No. 482','Sam joined in 1924 or 1925. A membership application may give his birth date and birthplace.',null],
+['The old family website, ckw.8m.com','Made for the Keller, Wolf and Krupka reunion, about 1998 to 2001. Look for a saved copy at the Internet Archive.',null],
 ['The Krupka letters','A Hecht cousin wrote in 2010 of “many letters” by Solomon Isaac Krupka in Yiddish, German and Polish, still untranslated.',null],
 ['Sam’s own American papers','The family tree cites index entries on Ancestry. Save the images themselves: citizenship petition, ship’s list and draft cards. Then order his Social Security application, which asks for both parents’ full names.',null],
 ['Zvi Yavetz’s Czernowitz memoirs','He was Jochevet David’s grandson, and wrote about his childhood in Czernowitz.','https://en.wikipedia.org/wiki/Zvi_Yavetz'],
-['The 1972 tape and Sid’s Yiddish speech','“Zayde & Bubbie go to Russia” runs 33 minutes and has never been transcribed. Sam and Miriam may name people and graves on it.',null]
+['The 1972 tape and Sid’s Yiddish speech','“Zayde & Bubbie go to Russia” runs 33 minutes and has never been transcribed. Sam and Miriam may name people and graves on it. The interviews with Julius and Mel and the film of Sam’s memorial in 2014 have not been transcribed either.',null]
 ];
