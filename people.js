@@ -13,7 +13,7 @@ eileen:{n:'Eileen Newman',y:'',line:'',sp:['steven'],living:1,conf:'mem',story:'
 jonathan:{n:'Jonathan David',s:'m',y:'',line:'',f:'mel',m:'renee',sp:['deborah'],living:1,conf:'mem',src:['Named by the family, December 2026']},
 deborah:{n:'Deborah David',full:'Deborah Greenberg David',y:'',line:'',sp:['jonathan'],living:1,conf:'mem',story:'Married Jonathan David.',src:['Named by the family, December 2026']},
 michael:{n:'Michael David',s:'m',y:'',line:'',f:'mel',m:'renee',sp:['karen'],living:1,conf:'mem',src:['Named by the family, December 2026']},
-karen:{n:'Karen',y:'',line:'',sp:['michael'],living:1,conf:'mem',story:'Married Michael David.',src:['Named by the family, December 2026']},
+karen:{n:'Karen David',full:'Karen Hartman David',y:'',line:'',sp:['michael'],living:1,conf:'mem',story:'Married Michael David.',src:['Named by the family, December 2026']},
 joshua:{n:'Joshua David',y:'',line:'',f:'steven',m:'eileen',living:1,conf:'mem',src:['Named by the family, December 2026']},
 jordan:{n:'Jordan David',y:'',line:'',f:'steven',m:'eileen',sp:['nicole'],living:1,conf:'mem',src:['Named by the family, December 2026']},
 nicole:{n:'Nicole Schiller',full:'Nicole “Nicki” Schiller',y:'',line:'',sp:['jordan'],living:1,conf:'mem',story:'Married Jordan David.',src:['Named by the family, December 2026']},
