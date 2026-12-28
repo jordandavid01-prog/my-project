@@ -9,7 +9,7 @@ An interactive family history shared by several relatives. Plain HTML, CSS and J
 - The site is also hosted as a Claude artifact owned by one family member. Pushing here does not update it. Its owner has to ask their Claude to pull and update the artifact.
 
 ## This repository is public
-- Living people: name only. No birth dates, addresses, emails or phone numbers.
+- Living people: name and birth year only. No full birth dates, addresses, emails or phone numbers. Mel's great-grandchildren go by first name only.
 - Don't commit raw scans or letters that show living people's details.
 - Credit the hired genealogist only as "the genealogist the family hired, January 2023".
 
