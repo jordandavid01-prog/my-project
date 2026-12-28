@@ -35,9 +35,9 @@ function panzoom(svg,apply,min,max){
 
 /* ---------- tree ---------- */
 const fan=$('#fan'),layer=el('g');fan.append(layer);
-let gens=11,mode='fan',sel=null,fitted={},cells={};
+let gens=99,mode='fan',sel=null,fitted={},cells={};
 const pz=panzoom(fan,v=>{layer.setAttribute('transform',`translate(${v.x} ${v.y}) scale(${v.k})`);const o=$('#zoom');if(o)o.textContent=Math.round(v.k*100)+'%'},.08,6);
-const RAD=[64];[78,92,96,96,104,104,104,104,104,104].forEach(t=>RAD.push(RAD.at(-1)+t));
+const RAD=[64];[78,92,96,96,...Array(26).fill(104)].forEach(t=>RAD.push(RAD.at(-1)+t)); // one width per generation, up to 30
 const known=id=>id&&P[id]&&shown(id);
 const SHARE={sam:.6,miriam:.4,josef:.3,gisella:.7,tzvi:.54,rivka:.46};
 function weight(id,d){if(d>=gens)return 0;if(SHARE[id])return SHARE[id];const p=P[id],k=[p.f,p.m].filter(known);if(!k.length||d+1>=gens)return d<3?1.5:1;let w=0;for(const q of['f','m'])w+=known(p[q])?weight(p[q],d+1):d<5?.55:0;return Math.max(w,d<3?1.7:1)}
@@ -80,7 +80,7 @@ function drawDown(){
   const ch=kids(id),s=w/ch.reduce((n,k)=>n+units(k),0);let b=a;for(const k of ch){put(k,d+1,b,s,tint);b-=units(k)*s}};
  const sons=kids('mel'),all=sons.reduce((n,k)=>n+units(k),0),span=142*Math.PI/180;let a=Math.PI+span/2;
  for(const k of sons){put(k,0,a,span/all,SONS[k]||TINT['']);a-=units(k)*span/all}}
-const ROOTS={mel:['Mel’s descendants',['mel']],david:['David',['chaya','fdavid']],sokal:['Sokal',['shmuela']],wolf:['Wolf & Krupka',['fkrupka']],keller:['Keller',['raisel','yeshaya']],cohen:['Cohen & Oppenheim',['estherfr','yitznahum']],bernstein:['Bernstein',['mordechaiuz']],kaplan:['Kaplan & Rabinowitz',['yehudaleibk','moshekremer']],mishelevich:['Mishelevich',['menachemm']]};
+const ROOTS={mel:['Mel’s descendants',['mel']],david:['David',['chaya','fdavid']],sokal:['Sokal',['shmuela']],wolf:['Wolf & Krupka',['fkrupka']],keller:['Keller',['raisel','yeshaya']],cohen:['Cohen & Oppenheim',['estherfr','yitznahum']],bernstein:['Bernstein',['mordechaiuz']],kaplan:['Kaplan & Rabinowitz',['yehudaleibk','davidash']],mishelevich:['Mishelevich',['menachemm']]};
 let desc=true;
 /* The chart menu. Each family is explained by the grandparent it leads to, in the viewer's own terms once they have said who they are. */
 const SIDES=[['sam',['david','sokal']],['miriam',['wolf','keller']],['moshec',['cohen','bernstein']],['malkak',['kaplan','mishelevich']]];
@@ -131,7 +131,7 @@ function fit(anim=true){const w=fan.clientWidth,h=fan.clientHeight;if(!w)return;
  if(isFan()&&mob){const k=.62;return(anim?pz.go:pz.set)(w/2,Math.max(h*.36,Math.min(h*.5,h-410)),k)}
  let k=Math.min(pw/b.width,ph/b.height,1.15);if(mode==='all'&&mob){const[x,y]=cells.mel;return(anim?pz.go:pz.set)(w/2-x*.6,h*.42-y*.6,.6)}if(!isFan()&&mode!=='all')k=Math.max(k,mob?.6:.62);
  const x=k*b.width>pw?24-k*b.x:(w-pan)/2-k*(b.x+b.width/2),y=k*b.height>ph?Math.min(100-k*b.y,h*.42-k*(cells[ROOTS[mode]?.[1].at(-1)]?.[1]??0)):(mob?76:70)+ph/2-k*(b.y+b.height/2);(anim?pz.go:pz.set)(x,y,k)}
-function focus(id){if((id in ANC||id in ANCR)&&!shown(id)){unproven=true;draw();tools()}if(!(id in cells)&&id!=='mel'){let m=id in ANC||id==='renee'?'fan':id in ANCR?'fanr':null;if(!m)for(const k in ROOTS){mode=k;draw();if(id in cells){m=k;break}}mode=m||'all';if(isFan())gens=11;draw();tools()}
+function focus(id){if((id in ANC||id in ANCR)&&!shown(id)){unproven=true;draw();tools()}if(!(id in cells)&&id!=='mel'){let m=id in ANC||id==='renee'?'fan':id in ANCR?'fanr':null;if(!m)for(const k in ROOTS){mode=k;draw();if(id in cells){m=k;break}}mode=m||'all';if(isFan())gens=99;draw();tools()}
  const c=cells[id];if(!c)return fit();const[x,y]=c.length===3?c:xy(c[0],c[1]).map(Number),w=fan.clientWidth,h=fan.clientHeight,pan=w>1000&&!$('#panel').hidden?430:0,k=Math.max(pz.v.k,1.1);pz.go((w-pan)/2-x*k,(w<760?h*.17:h/2)-y*k,k)}
 
 /* ---------- panel ---------- */
@@ -229,7 +229,7 @@ function summary(){const n=Object.keys(P).length,g=l=>Object.values(P).filter(p=
 let view='tree';
 function tools(){const t=$('#tools'),z=`<div class="pill"><button data-z=".8" aria-label="Zoom out">−</button><output id="zoom"></output><button data-z="1.25" aria-label="Zoom in">+</button><button id="fit" aria-label="Fit to screen" title="Fit to screen">⌖</button></div><div class="pill fs"><button id="full" aria-label="Full screen" title="Full screen">⛶</button></div>`;
  $('#key').innerHTML=view==='tree'&&isFan()?`<span><i></i>${mode==='fanr'?'Record, family memory or published account':'Record or family memory'}</span><span><i class="t"></i>* From the Yichus letter, not confirmed</span><span><i style="background:#fdfcf9;border:1px dotted #8c8877"></i>Not known yet</span>`:view==='tree'&&mode==='all'?'<span>Each column is one generation</span><span><i class="d"></i>Mel’s and Renee’s direct lines</span><span><i class="t"></i>* From the Yichus letter, not confirmed</span>':'';
- if(view==='tree')t.innerHTML=`${isFan()?`<div class="pill"><select id="gen" aria-label="Generations">${[3,4,5,6,8,11].map(n=>`<option value="${n}"${n===gens?' selected':''}>${n} generations</option>`).join('')}</select></div>`:''}${mode in ROOTS&&mode!=='mel'?`<div class="pill"><button id="desc" aria-pressed="${desc}">${desc?'Hide':'Show'} descendants</button></div>`:''}${isFan()||mode==='all'?`<div class="pill"><button id="unp" aria-pressed="${unproven}">${unproven?'Hide':'Show'} unconfirmed</button></div>`:''}<div class="pill"><button id="mode" aria-haspopup="dialog" aria-label="Choose a chart. Showing: ${chartName(mode)}">${chartName(mode)} <span aria-hidden="true">▾</span></button></div>`+z;
+ if(view==='tree')t.innerHTML=`${isFan()?`<div class="pill"><select id="gen" aria-label="Generations">${[3,4,5,6,8,11,99].map(n=>`<option value="${n}"${n===gens?' selected':''}>${n===99?'All':n} generations</option>`).join('')}</select></div>`:''}${mode in ROOTS&&mode!=='mel'?`<div class="pill"><button id="desc" aria-pressed="${desc}">${desc?'Hide':'Show'} descendants</button></div>`:''}${isFan()||mode==='all'?`<div class="pill"><button id="unp" aria-pressed="${unproven}">${unproven?'Hide':'Show'} unconfirmed</button></div>`:''}<div class="pill"><button id="mode" aria-haspopup="dialog" aria-label="Choose a chart. Showing: ${chartName(mode)}">${chartName(mode)} <span aria-hidden="true">▾</span></button></div>`+z;
  else if(view==='places')t.innerHTML=`<div class="pill"><select id="reg" aria-label="Region">${Object.keys(REG).map(r=>`<option>${r}</option>`).join('')}</select></div><div class="pill"><select id="era" aria-label="Years"><option value="">All years</option>${[['1600-1859','Before 1860'],['1860-1913','1860 – 1913'],['1914-1938','1914 – 1938'],['1939-1945','1939 – 1945'],['1946-2030','After 1945']].map(e=>`<option value="${e[0]}"${era===e[0]?' selected':''}>${e[1]}</option>`).join('')}</select></div>`+z;
  else{t.innerHTML='';return}
  const m=view==='places'?mz:pz;$('#zoom').textContent=Math.round(m.v.k*100)+'%';$$('[data-z]',t).forEach(b=>b.onclick=()=>m.by(+b.dataset.z));$('#fit').onclick=()=>view==='places'?frame(PLACES.filter(REG[$('#reg').value])):fit();
@@ -240,8 +240,8 @@ function tools(){const t=$('#tools'),z=`<div class="pill"><button data-z=".8" ar
 const BUILD={artifacts:gallery,timeline,summary},built={};
 function go(v){const ch=v!==view;view=v;$$('.view').forEach(s=>s.hidden=s.id!=='v-'+v);$$('#tabs a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(BUILD[v]&&!built[v]){built[v]=1;BUILD[v]()}tools();if(v==='places')places();if(v==='tree'){draw();if(!fitted.t){fitted.t=1;fit(false)}}return ch}
 function route(){const h=location.hash.slice(1).replace('p-melsid','p-mel');if(box.open&&!h.startsWith('a-'))box.close();if(h.startsWith('p-')&&P[h.slice(2)]){if(!$('#tabs [aria-current]'))go('tree');open(h.slice(2));focus(h.slice(2))}else if(h.startsWith('a-')&&A[h.slice(2)]){go('artifacts');show(h.slice(2))}else{if(!panel.hidden)close();go(['artifacts','timeline','places','summary'].includes(h)?h:'tree')}}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-p],[data-a],[data-tree],[data-n],[data-x],.x');if(!b)return;if(b.matches('.x'))return close();if('x'in b.dataset)return box.close();if(b.dataset.n)return step(+b.dataset.n);if(b.dataset.a)return show(b.dataset.a);if(b.dataset.tree){$('#charts').close();mode=b.dataset.tree;history.replaceState(null,'','#tree');go('tree');draw();return fit(false)}if(b.dataset.p){if(box.open)box.close();if(view==='summary'&&b.matches('.btn'))go('tree');open(b.dataset.p);if(view==='tree')focus(b.dataset.p)}});
-addEventListener('hashchange',route);$('#home').onclick=()=>{close();mode='fan';gens=11;unproven=true;history.replaceState(null,'','#tree');go('tree');draw();fit()};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-p],[data-a],[data-tree],[data-n],[data-x],.x');if(!b)return;if(b.matches('.x'))return close();if('x'in b.dataset)return box.close();if(b.dataset.n)return step(+b.dataset.n);if(b.dataset.a)return show(b.dataset.a);if(b.dataset.tree){$('#charts').close();mode=b.dataset.tree;gens=mode==='fanr'?8:99;history.replaceState(null,'','#tree');go('tree');draw();return fit(false)}if(b.dataset.p){if(box.open)box.close();if(view==='summary'&&b.matches('.btn'))go('tree');open(b.dataset.p);if(view==='tree')focus(b.dataset.p)}});
+addEventListener('hashchange',route);$('#home').onclick=()=>{close();mode='fan';gens=99;unproven=true;history.replaceState(null,'','#tree');go('tree');draw();fit()};
 addEventListener('resize',()=>{if(view==='tree')fit(false);if(view==='places')drawPins()});
 
 /* search */
