@@ -9,28 +9,9 @@ const mix=(h,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(h.substr(i,2),16)*(1-t)+
 
 /* ---------- kinship ---------- */
 const kids=id=>Object.keys(P).filter(k=>P[k].f===id||P[k].m===id).sort((a,b)=>(P[a].b||9999)-(P[b].b||9999));
-const up=(id,d=0,o={})=>{if(!id||id in o)return o;o[id]=d;up(P[id].f,d+1,o);up(P[id].m,d+1,o);return o};
-const ANC=up('mel');
-const great=(n,w)=>n<=0?w:n===1?'great-'+w:n===2?'great-great-'+w:n+'× great-'+w;
-const ord=n=>['','first','second','third','fourth','fifth','sixth'][n]||n+'th';
-function kin(id){
- if(id==='mel')return'The centre of this tree';
- const g=P[id].s,u=up(id);let best;
- for(const k in u)if(k in ANC){const a=ANC[k],b=u[k];if(!best||a+b<best[0]+best[1])best=[a,b]}
- if(best){const[a,b]=best;
-  if(!a)return'Mel’s '+(b===1?(g==='m'?'son':g==='f'?'daughter':'child'):great(b-2,'grandchild'));
-  if(!b)return'Mel’s '+(a===1?(g==='m'?'father':'mother'):great(a-2,g==='m'?'grandfather':'grandmother'));
-  if(a===1&&b===1)return'Mel’s '+(g==='m'?'brother':'sister');
-  if(b===1)return'Mel’s '+great(a-2,g==='m'?'uncle':'aunt');
-  if(a===1)return'Mel’s family';
-  const c=Math.min(a,b)-1,r=Math.abs(a-b);return'Mel’s '+ord(c)+' cousin'+(r?r===1?', once removed':r===2?', twice removed':', '+r+' times removed':'')}
- for(const s of P[id].sp||[]){const w={m:'Husband of ',f:'Wife of '}[P[id].s]||'Married to ';return w+P[s].n}
- return''}
-function chain(id){ // ids from person down to Mel through the closest shared ancestor
- const u=up(id);let best,t;for(const k in u)if(k in ANC&&(!best||ANC[k]+u[k]<t)){best=k;t=ANC[k]+u[k]}
- if(!best)return null;
- const to=(from,goal)=>{const o=[];let c=from;while(c!==goal){o.push(c);const d=up(P[c].f||null);c=P[c].f&&goal in d?P[c].f:P[c].m}return o};
- return[...to(id,best),best,...to('mel',best).reverse()]}
+const KIN=kinship(P),up=KIN.up,ANC=up('mel');
+let me='mel';try{const m=localStorage.getItem('me');if(P[m])me=m}catch{} // who is looking. Kept on this device only
+const kin=id=>KIN.describe(me,id),first=id=>P[id].n.split(' ')[0],also=id=>me==='mel'||!kin(id)?'':' · '+kin(id).replace(/^Y/,'y');
 const badge=g=>`<span class="gr g${LEVELS.indexOf(g)}">${g}</span>`;
 const LINKG={};(function w(id,g){for(const k of['f','m']){const q=P[id][k];if(!q)continue;const n=Math.max(g,LEVELS.indexOf(GRADES[id]?.[k]?.[0]??'Unresolved'));if(!(q in LINKG)||n<LINKG[q]){LINKG[q]=n;w(q,n)}}})('mel',0);
 let unproven=true;const nm=p=>p.n+(p.conf==='trad'?' *':'');const shown=id=>unproven||!(LINKG[id]>2);
@@ -73,12 +54,12 @@ function label(name,yr,r0,r1,a0,a1){
  L.forEach((s,i)=>{const n=el('tspan',{x:0,y:-tot/2+lh*(i+.8)});n.textContent=s;t.append(n)});
  if(yr){const n=el('tspan',{x:0,y:-tot/2+lh*L.length+fs*.72,class:'yr','font-size':Math.max(7,fs*.68)});n.textContent=yr;t.append(n)}
  return t}
-function act(g,fn,name){g.setAttribute('tabindex',0);g.setAttribute('role','button');g.setAttribute('aria-label',name);g.addEventListener('click',fn);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fn()}});g.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const t=$('#tip');t.hidden=false;t.textContent=name;t.style.left=Math.min(innerWidth-110,Math.max(110,e.clientX))+'px';t.style.top=Math.max(46,e.clientY)+'px'});g.addEventListener('pointerleave',()=>$('#tip').hidden=true)}
+function act(g,fn,name,id){if(id){name+=also(id);if(id===me&&me!=='mel')g.classList.add('me')}g.setAttribute('tabindex',0);g.setAttribute('role','button');g.setAttribute('aria-label',name);g.addEventListener('click',fn);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fn()}});g.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const t=$('#tip');t.hidden=false;t.textContent=name;t.style.left=Math.min(innerWidth-110,Math.max(110,e.clientX))+'px';t.style.top=Math.max(46,e.clientY)+'px'});g.addEventListener('pointerleave',()=>$('#tip').hidden=true)}
 function drawFan(){
  layer.replaceChildren();cells={};
  const S=105*Math.PI/180;
  const put=(id,d,a0,a1)=>{const p=P[id];if(d){const g=el('g',{class:'cell '+p.conf+(sel===id?' sel':'')});const base=TINT[p.line],t=Math.min(.62,(d-2)*.1+(p.conf==='trad'?.2:0));
-   g.append(el('path',{d:arc(RAD[d-1],RAD[d],a0,a1),fill:d===1?'#ece6d8':mix(base,Math.max(0,t))}),label(nm(p),yrs(p),RAD[d-1],RAD[d],a0,a1));if(p.conf==='trad')g.firstChild.setAttribute('stroke',DARK[p.line]);act(g,()=>open(id),(p.full||p.n)+(yrs(p)?', '+yrs(p):'')+(p.conf==='trad'?' (not confirmed lineage)':''));layer.append(g);cells[id]=[(RAD[d-1]+RAD[d])/2,(a0+a1)/2]}
+   g.append(el('path',{d:arc(RAD[d-1],RAD[d],a0,a1),fill:d===1?'#ece6d8':mix(base,Math.max(0,t))}),label(nm(p),yrs(p),RAD[d-1],RAD[d],a0,a1));if(p.conf==='trad')g.firstChild.setAttribute('stroke',DARK[p.line]);act(g,()=>open(id),(p.full||p.n)+(yrs(p)?', '+yrs(p):'')+(p.conf==='trad'?' (not confirmed lineage)':''),id);layer.append(g);cells[id]=[(RAD[d-1]+RAD[d])/2,(a0+a1)/2]}
   if(d+1>=gens)return;const has=known(p.f)||known(p.m);if(!has&&d>4)return;
   const wf=known(p.f)?weight(p.f,d+1):d<5?.55:0,wm=known(p.m)?weight(p.m,d+1):d<5?.55:0,s=wf+wm;if(!s)return;let a=a0;
   for(const[q,w]of[['f',wf],['m',wm]]){if(!w)continue;const b=a+(a1-a0)*w/s;
@@ -87,15 +68,15 @@ function drawFan(){
    a=b}};
  put('mel',0,-S,S);
  const c=el('g',{class:'cell'});c.append(el('clipPath',{id:'cc'},el('circle',{r:56})),el('circle',{r:58,fill:'#fff'}),el('image',{href:'face/mel.jpg',x:-56,y:-56,width:112,height:112,'clip-path':'url(#cc)',preserveAspectRatio:'xMidYMid slice'}));
- const t=el('text',{y:80,'font-size':21});t.textContent='Mel David';c.append(t);act(c,()=>open('mel'),'Mel David');layer.append(c);
- const w=el('g',{class:'cell'}),t2=el('text',{y:103,'font-size':21});t2.textContent='& '+P.renee.n;w.append(el('rect',{x:-100,y:86,width:200,height:24,fill:'transparent'}),t2);act(w,()=>open('renee'),P.renee.full);layer.append(w);cells.renee=[98,Math.PI];
+ const t=el('text',{y:80,'font-size':21});t.textContent='Mel David';c.append(t);act(c,()=>open('mel'),'Mel David','mel');layer.append(c);
+ const w=el('g',{class:'cell'}),t2=el('text',{y:103,'font-size':21});t2.textContent='& '+P.renee.n;w.append(el('rect',{x:-100,y:86,width:200,height:24,fill:'transparent'}),t2);act(w,()=>open('renee'),P.renee.full,'renee');layer.append(w);cells.renee=[98,Math.PI];
  drawDown()}
 /* Mel's descendants, in the open part of the fan below him. Oldest on the left; a husband or wife has the slice beside. */
 const SONS={steven:'#d3c8e3',jonathan:'#b9dad5',michael:'#f0cda9'},DOWN=[150,232,320,400];
 function drawDown(){
  const pair=id=>[id,...(P[id].sp||[])],units=id=>Math.max(pair(id).length,kids(id).reduce((n,k)=>n+units(k),0)*(kids(id).some(k=>kids(k).length||P[k].sp)?1:.85));
  const put=(id,d,a,step,tint)=>{const w=units(id)*step,ids=pair(id);
-  ids.forEach((q,i)=>{const a1=a-w*i/ids.length,a0=a1-w/ids.length,g=el('g',{class:'cell'+(sel===q?' sel':'')});g.append(el('path',{d:arc(DOWN[d],DOWN[d+1],a0,a1),fill:mix(tint,d*.18+(i?.3:0))}),label(nm(P[q]),yrs(P[q]),DOWN[d],DOWN[d+1],a0,a1));act(g,()=>open(q),(P[q].full||P[q].n)+(yrs(P[q])?', '+yrs(P[q]):''));layer.append(g);cells[q]=[(DOWN[d]+DOWN[d+1])/2,(a0+a1)/2]});
+  ids.forEach((q,i)=>{const a1=a-w*i/ids.length,a0=a1-w/ids.length,g=el('g',{class:'cell'+(sel===q?' sel':'')});g.append(el('path',{d:arc(DOWN[d],DOWN[d+1],a0,a1),fill:mix(tint,d*.18+(i?.3:0))}),label(nm(P[q]),yrs(P[q]),DOWN[d],DOWN[d+1],a0,a1));act(g,()=>open(q),(P[q].full||P[q].n)+(yrs(P[q])?', '+yrs(P[q]):''),q);layer.append(g);cells[q]=[(DOWN[d]+DOWN[d+1])/2,(a0+a1)/2]});
   const ch=kids(id),s=w/ch.reduce((n,k)=>n+units(k),0);let b=a;for(const k of ch){put(k,d+1,b,s,tint);b-=units(k)*s}};
  const sons=kids('mel'),all=sons.reduce((n,k)=>n+units(k),0),span=142*Math.PI/180;let a=Math.PI+span/2;
  for(const k of sons){put(k,0,a,span/all,SONS[k]||TINT['']);a-=units(k)*span/all}}
@@ -104,7 +85,7 @@ let desc=true;
 function tile(q,x,y,w,fill){ // one person's box, used by every chart except the fan
  const o=P[q],g=el('g',{class:'node'+(o.conf==='trad'?' trad':'')+(sel===q?' sel':''),transform:`translate(${x} ${y})`});g.append(el('rect',{width:w,height:40,rx:12,...(fill?{style:'fill:'+fill}:{})}));if(!fill)g.append(el('rect',{x:0,y:8,width:4,height:24,rx:2,style:`fill:${TINT[o.line]};stroke:none`}));
  const t=el('text',{x:14,y:yrs(o)?17:25}),N=nm(o);let s=N;cv.font='15px Newsreader, Georgia, serif';while(cv.measureText(s).width>w-24)s=s.slice(0,-2);t.textContent=s===N?s:s+'…';g.append(t);if(yrs(o)){const z=el('text',{x:14,y:32,class:'yr'});z.textContent=yrs(o);g.append(z)}
- act(g,()=>open(q),(o.full||o.n)+(o.conf==='trad'?' (not confirmed lineage)':''));layer.append(g);cells[q]??=[x+w/2,y+20,1]}
+ act(g,()=>open(q),(o.full||o.n)+(o.conf==='trad'?' (not confirmed lineage)':''),q);layer.append(g);cells[q]??=[x+w/2,y+20,1]}
 function drawKin(k){
  layer.replaceChildren();cells={};const root=ROOTS[k][1].at(-1);let row=0,W=228;const links=el('g');layer.append(links);
  const seen=new Set,node=(id,d)=>{seen.add(id);const p=P[id],ch=id==='mel'&&k!=='mel'&&!desc?[]:kids(id).filter(c=>!seen.has(c)),ys=ch.map(c=>node(c,d+1)),sp=(p.sp||[]).filter(s=>!(P[s].f&&!0&&seen.has(s))),h=46+sp.length*0;const y=ys.length?(ys[0]+ys.at(-1))/2:(row+=sp.length?86:58,row-(sp.length?86:58));
@@ -134,7 +115,7 @@ function drawAll(){
  above('mel',0);
  {const b=['mel',...Object.keys(P).filter(q=>'mel'in up(q))].map(q=>pos[q]),ys=b.map(p=>p[1]),t=el('text',{class:'side',x:Math.max(...b.map(p=>p[0]))+W+90,y:(Math.min(...ys)+Math.max(...ys))/2+60,style:'fill:#5f5b52'});t.textContent='Mel’s family';layer.append(t)}
  for(const[a,b]of joins){if(!pos[a]||!pos[b])continue;const x0=pos[a][0]+W,y0=pos[a][1]+20,[x1,y]=pos[b],y1=y+20,m=(x0+x1)/2,main=b in ANC;links[main?'append':'prepend'](el('path',{class:'lnk'+(main?' main':''),d:`M${x0} ${y0}C${m} ${y0} ${m} ${y1} ${x1} ${y1}`}))}}
-function draw(){$('#tip').hidden=true;mode==='fan'?drawFan():mode==='all'?drawAll():drawKin(mode)}
+function draw(){$('#tip').hidden=true;mode==='fan'?drawFan():mode==='all'?drawAll():drawKin(mode);$$('.me',layer).forEach(e=>layer.append(e))}
 function fit(anim=true){const w=fan.clientWidth,h=fan.clientHeight;if(!w)return;let b=layer.getBBox();const pan=!$('#panel').hidden&&w>1000?430:0,mob=w<760;const pw=w-pan-(mob?16:60),ph=h-(mob?200:w<=1240?210:150);
  if(mode==='fan'&&mob){const k=.62;return(anim?pz.go:pz.set)(w/2,Math.max(h*.36,Math.min(h*.5,h-410)),k)}
  let k=Math.min(pw/b.width,ph/b.height,1.15);if(mode==='all'&&mob){const[x,y]=cells.mel;return(anim?pz.go:pz.set)(w/2-x*.6,h*.42-y*.6,.6)}if(mode!=='fan'&&mode!=='all')k=Math.max(k,mob?.6:.62);
@@ -149,9 +130,9 @@ const person=id=>`<button data-p="${id}">${face(id)}<span>${P[id].full||P[id].n}
 const close=()=>{panel.hidden=true;sel=null;$$('.sel').forEach(e=>e.classList.remove('sel'));if(/^#(p|where)-/.test(location.hash))history.replaceState(null,'','#'+view);backTo?.focus?.()};
 function open(id,tab='Story'){
  const p=P[id];if(!p)return;if(panel.hidden)backTo=document.activeElement;sel=id;if(view==='tree')draw();
- const ch=chain(id),par=[p.f,p.m].filter(Boolean),sib=par.length?[...new Set(par.flatMap(kids))].filter(k=>k!==id):[],K=kids(id),n=(p.arts||[]).length;
+ const ch=KIN.path(me,id),par=[p.f,p.m].filter(Boolean),sib=par.length?[...new Set(par.flatMap(kids))].filter(k=>k!==id):[],K=kids(id),n=(p.arts||[]).length;
  const grp=(t,l)=>l.length?`<h3>${t}</h3>${l.map(person).join('')}`:'';
- const T={Story:()=>`${ch&&id!=='mel'?`<div class="path"><b>How ${p.n.split(' ')[0]==='?'?'he':'this person'} connects to Mel</b>${ch.map((c,i)=>c===id?`<span>${p.n}</span>`:`<button class="lk" data-p="${c}">${P[c].n}</button>`).join('<span aria-hidden="true">›</span>')}</div>`:''}<p class="story">${p.story||''}</p>${n?`<h3>${n===1?'1 picture or document':n+' pictures and documents'}</h3>${thumbs(p.arts)}`:''}${p.facts?`<h3>Life events</h3>${p.facts.map(f=>`<div class="ev"><time>${f[0]}</time><div><b>${f[2]}</b>${f[1]?`<span>${f[1]}</span>`:''}${f[3]||''}${f[4]?` <button class="lk" data-a="${f[4]}">See the source</button>`:''}</div></div>`).join('')}`:''}`,
+ const T={Story:()=>`${ch&&id!==me?`<div class="path"><b>How ${p.n.split(' ')[0]==='?'?'he':'this person'} connects to ${me==='mel'?'Mel':'you'}</b>${ch.map((c,i)=>c===id?`<span>${p.n}</span>`:`<button class="lk" data-p="${c}">${c===me&&me!=='mel'?'You':P[c].n}</button>`).join('<span aria-hidden="true">›</span>')}</div>`:''}<p class="story">${p.story||''}</p>${n?`<h3>${n===1?'1 picture or document':n+' pictures and documents'}</h3>${thumbs(p.arts)}`:''}${p.facts?`<h3>Life events</h3>${p.facts.map(f=>`<div class="ev"><time>${f[0]}</time><div><b>${f[2]}</b>${f[1]?`<span>${f[1]}</span>`:''}${f[3]||''}${f[4]?` <button class="lk" data-a="${f[4]}">See the source</button>`:''}</div></div>`).join('')}`:''}`,
   Family:()=>`<div class="fam">${grp('Parents',par)}${grp((p.sp||[]).length?{m:'Husband',f:'Wife'}[P[p.sp[0]].s]||'Spouse':'',p.sp||[]).replace('>Wife<',(p.sp||[]).length>1?'>Wives<':'>Wife<')}${grp('Children',K)}${grp('Brothers and sisters',sib)}</div>${par.length?'':'<p class="sub">No parents are recorded.</p>'}`,
   Sources:()=>`${GRADES[id]?`<h3 style="margin-top:0">How sure are the parents?</h3>${['f','m'].filter(k=>GRADES[id][k]).map(k=>{const g=GRADES[id][k];return`<div class="gl"><b>${k==='f'?'Father':'Mother'}: ${P[p[k]].n}</b> ${badge(g[0])}<p>${g[1]}</p>${g[2]?`<p class="sub">Next record: ${g[2]}</p>`:''}</div>`}).join('')}<h3>What names this person</h3>`:par.length&&!('mel'in up(id))?'<p class="sub">The link to the parents has not been graded yet, so treat it as unproven.</p>':''}<p><span class="badge ${p.conf}">${CONF[p.conf]}</span></p><ul>${(p.src||['The family archive']).map(s=>`<li>${s}</li>`).join('')}</ul>${(p.links||[]).map(l=>`<p><a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a></p>`).join('')}${n?thumbs(p.arts):''}${background(REPORTS.filter(r=>r.p.includes(id)))}`,
   Notes:()=>{const q=QUESTIONS.filter(q=>q.p.includes(id));return`${p.notes?`<p class="note">${p.notes}</p>`:''}${q.map(q=>`<h3>${q.q}</h3><p>${q.a}</p><p class="sub">Next: ${q.w}</p>`).join('')}${p.notes||q.length?'':'<p class="sub">Nothing is in dispute for this person yet.</p>'}`}};
@@ -241,13 +222,22 @@ addEventListener('resize',()=>{if(view==='tree')fit(false);if(view==='places')dr
 
 /* search */
 const find=$('#find'),q=$('#q');let hi=0;const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f’']/g,'').replace(/ł/g,'l').toLowerCase();
-const IX=[...Object.entries(P).map(([k,p])=>({k:'p',id:k,t:p.full||p.n,s:kin(k),h:norm([p.n,p.full,p.he,p.y].join(' '))})),...ART.map(a=>({k:'a',id:a.id,t:a.t,s:a.k+(a.d?' · '+a.d:''),h:norm([a.t,a.s,a.k,a.d,a.tx?.[1],...(a.hl||[])].join(' '))})),...PLACES.map((p,i)=>({k:'l',id:i,t:p[0],s:'Place',h:norm(p[0]+' '+p[4])}))];
-function hits(){const w=norm(q.value).split(/\s+/).filter(Boolean),l=(w.length?IX.filter(i=>w.every(x=>i.h.includes(x))).sort((a,b)=>w.every(x=>norm(b.t).includes(x))-w.every(x=>norm(a.t).includes(x))):IX.filter(i=>['mel','sam','miriam','josef','gisella','rivka','tzvi'].includes(i.id))).slice(0,30);hi=0;$('#hits').innerHTML=l.map((i,n)=>`<button class="${n?'':'on'}" data-k="${i.k}" data-i="${i.id}">${i.k==='p'?face(i.id):i.k==='a'?`<span class="av"><img src="th/${i.id}.jpg" alt=""></span>`:'<span class="av" style="background:#3d4f4c;color:#fff">◉</span>'}<span>${i.t}<small>${i.s}</small></span></button>`).join('')||'<p style="padding:8px 14px">Nothing matches. Try a different spelling: names were written many ways.</p>'}
+const IX=[...Object.entries(P).map(([k,p])=>({k:'p',id:k,t:p.full||p.n,s:'',h:norm([p.n,p.full,p.he,p.y].join(' '))})),...ART.map(a=>({k:'a',id:a.id,t:a.t,s:a.k+(a.d?' · '+a.d:''),h:norm([a.t,a.s,a.k,a.d,a.tx?.[1],...(a.hl||[])].join(' '))})),...PLACES.map((p,i)=>({k:'l',id:i,t:p[0],s:'Place',h:norm(p[0]+' '+p[4])}))];
+function hits(){const w=norm(q.value).split(/\s+/).filter(Boolean),l=(w.length?IX.filter(i=>w.every(x=>i.h.includes(x))).sort((a,b)=>w.every(x=>norm(b.t).includes(x))-w.every(x=>norm(a.t).includes(x))):IX.filter(i=>['mel','sam','miriam','josef','gisella','rivka','tzvi'].includes(i.id))).slice(0,30);hi=0;$('#hits').innerHTML=l.map((i,n)=>`<button class="${n?'':'on'}" data-k="${i.k}" data-i="${i.id}">${i.k==='p'?face(i.id):i.k==='a'?`<span class="av"><img src="th/${i.id}.jpg" alt=""></span>`:'<span class="av" style="background:#3d4f4c;color:#fff">◉</span>'}<span>${i.t}<small>${i.k==='p'?kin(i.id):i.s}</small></span></button>`).join('')||'<p style="padding:8px 14px">Nothing matches. Try a different spelling: names were written many ways.</p>'}
 const pick=b=>{if(!b)return;find.close();const{k,i}=b.dataset;if(k==='p'){go('tree');open(i);focus(i)}else if(k==='a')show(i);else{go('places');place(+i);const p=PLACES[i],z=Math.max(mz.v.k,12);mz.go((map.clientWidth-(innerWidth>1000?430:0))/2-mx(p[2])*z,map.clientHeight*(innerWidth<760?.18:.5)-my(p[1])*z,z)}};
 const ask=()=>{if(box.open)box.close();q.value='';hits();find.showModal();q.focus()};$('#searchb').onclick=ask;q.oninput=hits;$('#hits').onclick=e=>pick(e.target.closest('button'));
 q.onkeydown=e=>{const b=$$('#hits button');if(e.key==='Enter'){e.preventDefault();pick(b[hi])}else if(/Arrow(Up|Down)/.test(e.key)&&b.length){e.preventDefault();b[hi]?.classList.remove('on');hi=(hi+(e.key==='ArrowDown'?1:-1)+b.length)%b.length;b[hi].classList.add('on');b[hi].scrollIntoView({block:'nearest'})}};
 addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();find.open?find.close():ask()}else if(e.key==='Escape'&&!panel.hidden&&!$('dialog[open]'))close()});
-for(const d of[find,$('#fix')])d.addEventListener('click',e=>{if(e.target===d)d.close()});
+for(const d of[find,$('#fix'),$('#who')])d.addEventListener('click',e=>{if(e.target===d)d.close()});
+
+/* who is looking: changes the wording of every relationship */
+const who=$('#who'),whoB=$('#whob');
+function whoLabel(){whoB.textContent=me==='mel'?'Who are you?':'You: '+first(me);whoB.setAttribute('aria-label',me==='mel'?'Choose who you are':`You are viewing as ${P[me].full||P[me].n}. Change`)}
+function whoList(){const w=norm($('#whoq').value).split(/\s+/).filter(Boolean),l=Object.keys(P).filter(k=>k!=='mel'&&(w.length?w.every(x=>norm([P[k].n,P[k].full].join(' ')).includes(x)):P[k].living)).slice(0,40);
+ $('#whol').innerHTML=(me!=='mel'?`<button data-me="mel">${face('mel')}<span>Go back to Mel’s view<small>Relationships described from Mel</small></span></button>`:'')+(l.map(k=>`<button data-me="${k}"${k===me?' class="on" aria-current="true"':''}>${face(k)}<span>${P[k].full||P[k].n}<small>${KIN.describe('mel',k)}</small></span></button>`).join('')||'<p style="padding:8px 14px">Nobody by that name is in the tree yet.</p>')}
+function setMe(id){me=id;$('#tip').hidden=true;try{id==='mel'?localStorage.removeItem('me'):localStorage.setItem('me',id)}catch{}
+ whoLabel();who.close();const tab=$('[role=tab][aria-selected=true]',panel)?.textContent;if(!panel.hidden&&sel)open(sel,tab);else if(view==='tree')draw()}
+whoB.onclick=()=>{$('#whoq').value='';whoList();who.showModal()};$('#whoq').oninput=whoList;$('#whol').onclick=e=>{const b=e.target.closest('[data-me]');if(b)setMe(b.dataset.me)};whoLabel();
 
 /* corrections: the page keeps nothing, so it hands over text to send */
 function fixer(about=''){const d=$('#fix');d.innerHTML=`<h2>Add or correct something</h2><p>Write what you know and how you know it. Then copy it and send it to whoever shared this page with you. Nothing is sent from here.</p><textarea id="fixt" aria-label="Your note"></textarea><div class="row" style="margin-bottom:0"><button class="btn" id="copy">Copy note</button><button class="btn l" id="fixx">Close</button></div>`;$('#fixt').value=about?`About: ${about}\n\nWhat should change:\n\nHow I know:\n`:'Who or what this is about:\n\nWhat I know:\n\nHow I know:\n';$('#fixx').onclick=()=>d.close();$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText($('#fixt').value);$('#copy').textContent='Copied'}catch{$('#fixt').select();$('#copy').textContent='Press ⌘C or Ctrl+C'}};d.showModal()}

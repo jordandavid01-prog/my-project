@@ -15,7 +15,7 @@ deborah:{n:'Deborah David',full:'Deborah Greenberg David',y:'born 1964',b:1964,l
 michael:{n:'Michael David',s:'m',y:'born 1967',b:1967,line:'',f:'mel',m:'renee',sp:['karen'],living:1,conf:'mem',src:['Named by the family, December 2026']},
 karen:{n:'Karen David',full:'Karen Hartman David',y:'born 1969',b:1969,line:'',sp:['michael'],living:1,conf:'mem',story:'Married Michael David.',src:['Named by the family, December 2026']},
 joshua:{n:'Joshua David',y:'born 1989',b:1989,line:'',f:'steven',m:'eileen',living:1,conf:'mem',src:['Named by the family, December 2026']},
-jordan:{n:'Jordan David',y:'born 1991',b:1991,line:'',f:'steven',m:'eileen',sp:['nicole'],living:1,conf:'mem',src:['Named by the family, December 2026']},
+jordan:{n:'Jordan David',s:'m',y:'born 1991',b:1991,line:'',f:'steven',m:'eileen',sp:['nicole'],living:1,conf:'mem',src:['Named by the family, December 2026']},
 nicole:{n:'Nicole Schiller',full:'Nicole “Nicki” Schiller',y:'born 1993',b:1993,line:'',sp:['jordan'],living:1,conf:'mem',story:'Married Jordan David.',src:['Named by the family, December 2026']},
 rachel:{n:'Rachel David',y:'born 1991',b:1991,line:'',f:'steven',m:'eileen',sp:['justin'],living:1,conf:'mem',src:['Named by the family, December 2026']},
 justin:{n:'Justin Mantell',y:'born 1989',b:1989,line:'',sp:['rachel'],living:1,conf:'mem',story:'Married Rachel David.',src:['Named by the family, December 2026']},

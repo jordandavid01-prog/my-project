@@ -16,6 +16,7 @@ An interactive family history shared by several relatives. Plain HTML, CSS and J
 ## Files
 - `people.js`: `PEOPLE`, keyed by id. `n` short name, `full`, `he` Hebrew name, `s` sex, `y` years shown, `b`/`d` birth and death year, `line` a David, b Sokal, c Wolf, d Keller, `f`/`m` parents' ids, `sp` spouse ids (list both ways), `living:1`, `story`, `facts` as `[date, place, title, detail, documentId]`, `src` sources, `notes` for doubts, `arts` document ids.
 - `archive.js`: `ART` documents, `PLACES`, `QUESTIONS` open conflicts, `RECORDS` what to look for next, `REPORTS` background accounts from outside sources, in our own words with a link.
+- `kin.js`: works out how any two people are related. It uses only the `s` recorded for a person, never a guess. "Who are you?" on the site stores the choice on that device only.
 - A new document needs `img/<id>.jpg` and a thumbnail `th/<id>.jpg`. Portraits are in `face/`.
 
 ## Evidence rules
@@ -37,7 +38,7 @@ Also: never merge two people because their names match, and never fill a gap wit
 - Names from the Yichus letter are shown on the tree with a star and a dashed border, meaning "not confirmed lineage" (`conf:'trad'`). Keep that mark until a record confirms the link. `LETTER` lists everyone the letter names. "Hide unconfirmed" removes those whose weakest link is Unresolved.
 
 ## Checking a change
-- `node check.js` should print `lint []` and `grades []`.
+- `node check.js` should print `lint []`, `grades []` and `kin []`.
 - Run `python3 -m http.server`, open the site, and click through the people you changed.
 
 ## Research notes
