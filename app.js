@@ -95,7 +95,7 @@ function chartMenu(){const near=(id,plain)=>{const r=mine(id);return!r?plain:/^(
 let backToCharts=false;
 function tile(q,x,y,w,fill){ // one person's box, used by every chart except the fan
  const o=P[q],g=el('g',{class:'node'+(o.conf==='trad'?' trad':'')+(sel===q?' sel':''),transform:`translate(${x} ${y})`});g.append(el('rect',{width:w,height:40,rx:12,...(fill?{style:'fill:'+fill}:{})}));if(!fill)g.append(el('rect',{x:0,y:8,width:4,height:24,rx:2,style:`fill:${TINT[o.line]};stroke:none`}));
- const t=el('text',{x:14,y:yrs(o)?17:25}),N=nm(o);let s=N;cv.font='15px Newsreader, Georgia, serif';while(cv.measureText(s).width>w-24)s=s.slice(0,-2);t.textContent=s===N?s:s+'…';g.append(t);if(yrs(o)){const z=el('text',{x:14,y:32,class:'yr'});z.textContent=yrs(o);g.append(z)}
+ const t=el('text',{x:14,y:yrs(o)?17:25}),N=nm(o);let s=N,fs=15;const font=()=>cv.font=`${fs}px Newsreader, Georgia, serif`;font();while(fs>11&&cv.measureText(s).width>w-24){fs-=.5;font()}if(fs<15)t.style.fontSize=fs+'px';while(cv.measureText(s).width>w-24)s=s.slice(0,-2);t.textContent=s===N?s:s+'…';g.append(t);if(yrs(o)){const z=el('text',{x:14,y:32,class:'yr'});z.textContent=yrs(o);g.append(z)}
  act(g,()=>open(q),(o.full||o.n)+(o.conf==='trad'?' (not confirmed lineage)':''),q);layer.append(g);cells[q]??=[x+w/2,y+20,1]}
 function drawKin(k){
  layer.replaceChildren();cells={};const root=ROOTS[k][1].at(-1);let row=0,W=228;const links=el('g');layer.append(links);
