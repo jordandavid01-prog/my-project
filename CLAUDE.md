@@ -9,15 +9,17 @@ An interactive family history shared by several relatives. Plain HTML, CSS and J
 - The site is also hosted as a Claude artifact owned by one family member. Pushing here does not update it. Its owner has to ask their Claude to pull and update the artifact.
 
 ## This repository is public
-- Living people: name and birth year only. No full birth dates, addresses, emails or phone numbers. Mel's great-grandchildren go by first name only.
+- Living people: name and birth year only. No full birth dates, addresses, emails or phone numbers. Mel's great-grandchildren carry their father's last name (the family's choice, December 2026).
 - Don't commit raw scans or letters that show living people's details.
 - Credit the hired genealogist only as "the genealogist the family hired, January 2023".
 
 ## Files
-- `people.js`: `PEOPLE`, keyed by id. `n` short name, `full`, `he` Hebrew name, `s` sex, `y` years shown, `b`/`d` birth and death year, `line` a David, b Sokal, c Wolf, d Keller, `f`/`m` parents' ids, `sp` spouse ids (list both ways), `living:1`, `story`, `facts` as `[date, place, title, detail, documentId]`, `src` sources, `notes` for doubts, `arts` document ids.
+- `people.js`: `PEOPLE`, keyed by id. `n` short name, `full`, `he` Hebrew name, `s` sex, `y` years shown, `b`/`d` birth and death year, `line` a David, b Sokal, c Wolf, d Keller, and on Renee's side e Cohen, f Bernstein, g Kaplan, h Mishelevich, `f`/`m` parents' ids, `sp` spouse ids (list both ways), `living:1`, `story`, `facts` as `[date, place, title, detail, documentId]`, `src` sources, `notes` for doubts, `arts` document ids.
 - `archive.js`: `ART` documents, `PLACES`, `QUESTIONS` open conflicts, `RECORDS` what to look for next, `REPORTS` background accounts from outside sources, in our own words with a link.
-- `kin.js`: works out how any two people are related. It uses only the `s` recorded for a person, never a guess. "Who are you?" on the site stores the choice on that device only.
+- `kin.js`: works out how any two people are related. It uses only the `s` recorded for a person, never a guess. "Who are you?" on the site stores the choice on that device only, and offers only people with `living:1`.
 - `fresh()` at the end of `app.js`: when someone comes back to an open tab, it reloads the page once if the site has been published since. It needs no version numbers.
+- `SHELVES`, at the end of `archive.js`, sorts documents by kind for the Artifacts page. Add a document to `SHELF_OF` when its kind would put it on the wrong shelf, for example a ship's list, whose kind is Record. `START` is the row of highlights.
+- The chart menu (`chartMenu` in `app.js`) explains each family in the viewer's own terms once they have said who they are, and in plain words otherwise.
 - A new document needs `img/<id>.jpg` and a thumbnail `th/<id>.jpg`. Portraits are in `face/`.
 
 ## Evidence rules
