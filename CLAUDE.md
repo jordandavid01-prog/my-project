@@ -18,6 +18,8 @@ An interactive family history shared by several relatives. Plain HTML, CSS and J
 - `archive.js`: `ART` documents, `PLACES`, `QUESTIONS` open conflicts, `RECORDS` what to look for next, `REPORTS` background accounts from outside sources, in our own words with a link.
 - `kin.js`: works out how any two people are related. It uses only the `s` recorded for a person, never a guess. "Who are you?" on the site stores the choice on that device only, and offers only people with `living:1`.
 - `fresh()` at the end of `app.js`: when someone comes back to an open tab, it reloads the page once if the site has been published since. It needs no version numbers.
+- `SHELVES`, at the end of `archive.js`, sorts documents by kind for the Artifacts page. Add a document to `SHELF_OF` when its kind would put it on the wrong shelf, for example a ship's list, whose kind is Record. `START` is the row of highlights.
+- The chart menu (`chartMenu` in `app.js`) explains each family in the viewer's own terms once they have said who they are, and in plain words otherwise.
 - A new document needs `img/<id>.jpg` and a thumbnail `th/<id>.jpg`. Portraits are in `face/`.
 
 ## Evidence rules
