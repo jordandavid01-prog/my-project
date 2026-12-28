@@ -36,7 +36,7 @@ Also: never merge two people because their names match, and never fill a gap wit
 
 ### Where it lives
 - `evidence.js`: `GRADES` (each link to a parent), `PROOFS`, `LEADS`, `LETTER`, `CHECKED`.
-- `conf` in `people.js` says what names a person, not whether the link is proven: `doc` a record or dated photograph, `idx` an index entry only, `rep` reported by the genealogist and not seen, `mem` family memory, `trad` the Yichus letter.
+- `conf` in `people.js` says what names a person, not whether the link is proven: `doc` a record or dated photograph, `idx` an index entry only, `rep` reported by the genealogist and not seen, `mem` family memory, `pub` a published account whose own sources we have not seen, `trad` the Yichus letter.
 - Links with no entry in `GRADES` are ungraded. Treat them as unproven.
 - Names from the Yichus letter are shown on the tree with a star and a dashed border, meaning "not confirmed lineage" (`conf:'trad'`). Keep that mark until a record confirms the link. `LETTER` lists everyone the letter names. "Hide unconfirmed" removes those whose weakest link is Unresolved.
 
