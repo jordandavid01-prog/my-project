@@ -8,3 +8,10 @@ for(const l of f.LETTER)if(l[2]&&!P[l[2]])bad.push('letter '+l[0]);
 for(const r of f.REPORTS){for(const x of r.p)if(!P[x])bad.push('report person '+x);for(const x of r.pl)if(!f.PLACES.some(q=>q[0]===x))bad.push('report place '+x)}
 for(const q of f.QUESTIONS){if(!Array.isArray(q.e)||!Array.isArray(q.p)||!Array.isArray(q.art))bad.push('question '+q.q+' needs e, p and art');for(const x of q.p||[])if(!P[x])bad.push('question person '+x);for(const x of q.art||[])if(!arts.has(x))bad.push('question document '+x)}
 console.log('grades',bad)
+// Relationship wording, from different people's points of view
+{const K=require('./kin.js')(P),wrong=[];const is=(v,id,want)=>{const got=K.describe(v,id);if(got!==want)wrong.push(`${v} to ${id}: "${got}", expected "${want}"`)};
+is('mel','mel','The centre of this tree');is('mel','sam','Mel’s father');is('mel','josef','Mel’s grandfather');is('mel','steven','Mel’s son');is('mel','liam','Mel’s great-grandchild');is('mel','renee','Wife of Mel David');is('mel','sid','Mel’s brother');
+is('noah','noah','This is you');is('noah','mel','Your grandfather');is('noah','josef','Your great-great-grandfather');is('noah','jordan','Your brother');is('noah','michael','Your uncle');is('noah','emily','Your first cousin');is('noah','liam','Your first cousin, once removed');is('noah','sid','Your great-uncle');is('noah','sophie','Your spouse');
+is('steven','josef','Your great-grandfather');is('liam','mel','Your great-grandfather');is('sid','steven','Your nephew');is('renee','sam','Your father-in-law');is('renee','josef','Your husband’s grandfather');is('sophie','steven','Your father-in-law');is('sophie','mel','Your spouse’s grandfather');is('nicole','michael','Your husband’s uncle');
+for(const v in P)for(const id in P){const t=K.describe(v,id),l=K.path(v,id);if(/undefined|NaN/.test(t))wrong.push(v+' to '+id+': '+t);if(l&&(l[0]!==id||l.at(-1)!==v||l.some((x,i)=>i&&![P[x].f,P[x].m,...(P[x].sp||[])].includes(l[i-1])&&![P[l[i-1]].f,P[l[i-1]].m].includes(x))))wrong.push('path '+v+' to '+id)}
+console.log('kin',wrong)}

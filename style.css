@@ -75,3 +75,8 @@ dialog{border:0;padding:0;color:inherit}dialog::backdrop{background:#1a181480}
 .gt>div{display:grid;grid-template-columns:minmax(0,240px) 130px minmax(0,1fr);gap:6px 18px;border-top:1px solid var(--line);padding:13px 0}.gt b{font:400 18px/1.25 var(--serif)}.gt b small{display:block;font:14px "Instrument Sans",sans-serif;color:var(--mut)}.gt p{margin:0;max-width:66ch}.gt>div:not(:has(.gr)){grid-template-columns:minmax(0,240px) minmax(0,1fr) minmax(0,1fr)}
 .crop{display:block;padding:0;width:100%}.crop img{width:100%;border-radius:8px;border:1px solid var(--line)}#unp{padding:0 14px;min-height:42px;white-space:nowrap}
 @media(max-width:760px){.gt>div,.gt>div:not(:has(.gr)){grid-template-columns:minmax(0,1fr)}}
+
+#who{width:min(520px,calc(100vw - 24px));border-radius:22px;padding:26px 18px 14px}#who h2{font-size:28px;margin:0 8px 8px}#who p{margin:0 8px 14px}#whoq{width:100%;border:1px solid #cfcabc;border-radius:12px;padding:12px 14px;font-size:16px;background:#fff}#whol{max-height:46vh;overflow:auto;margin-top:8px}#whol button{display:flex;width:100%;gap:12px;padding:8px 10px;border-radius:12px;text-align:start;align-items:center;min-height:48px}#whol button:hover,#whol .on{background:#efede5}#whol small{display:block;color:var(--mut)}
+.cell.me path{stroke:var(--ink);stroke-width:2.6}.node.me rect:first-child{stroke:var(--ink);stroke-width:2.4}
+@media(max-width:760px){#whob{position:absolute;top:52px;right:0;white-space:nowrap}}
+#whol .av,#whol .av img{width:38px;height:38px;font-size:15px}
