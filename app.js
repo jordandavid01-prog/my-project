@@ -87,11 +87,11 @@ function drawFan(){
    a=b}};
  put('mel',0,-S,S);
  const c=el('g',{class:'cell'});c.append(el('clipPath',{id:'cc'},el('circle',{r:56})),el('circle',{r:58,fill:'#fff'}),el('image',{href:'face/mel.jpg',x:-56,y:-56,width:112,height:112,'clip-path':'url(#cc)',preserveAspectRatio:'xMidYMid slice'}));
- const t=el('text',{y:84,'font-size':21});t.textContent='Mel David';c.append(t);act(c,()=>open('mel'),'Mel David');layer.append(c);
- const w=el('g',{class:'cell'}),t2=el('text',{y:103,'font-size':14});t2.textContent='& Renee David';w.append(el('rect',{x:-55,y:89,width:110,height:20,fill:'transparent'}),t2);act(w,()=>open('renee'),P.renee.full);layer.append(w);cells.renee=[98,Math.PI];
+ const t=el('text',{y:80,'font-size':21});t.textContent='Mel David';c.append(t);act(c,()=>open('mel'),'Mel David');layer.append(c);
+ const w=el('g',{class:'cell'}),t2=el('text',{y:103,'font-size':21});t2.textContent='& Renee David';w.append(el('rect',{x:-66,y:86,width:132,height:24,fill:'transparent'}),t2);act(w,()=>open('renee'),P.renee.full);layer.append(w);cells.renee=[98,Math.PI];
  drawDown()}
 /* Mel's descendants, in the open part of the fan below him. Oldest on the left; a husband or wife has the slice beside. */
-const SONS={steven:'#d3c8e3',jonathan:'#b9dad5',michael:'#f0cda9'},DOWN=[114,196,284,364];
+const SONS={steven:'#d3c8e3',jonathan:'#b9dad5',michael:'#f0cda9'},DOWN=[132,214,302,382];
 function drawDown(){
  const pair=id=>[id,...(P[id].sp||[])],units=id=>Math.max(pair(id).length,kids(id).reduce((n,k)=>n+units(k),0)*(kids(id).some(k=>kids(k).length||P[k].sp)?1:.85));
  const put=(id,d,a,step,tint)=>{const w=units(id)*step,ids=pair(id);
@@ -136,7 +136,7 @@ function drawAll(){
  for(const[a,b]of joins){if(!pos[a]||!pos[b])continue;const x0=pos[a][0]+W,y0=pos[a][1]+20,[x1,y]=pos[b],y1=y+20,m=(x0+x1)/2,main=b in ANC;links[main?'append':'prepend'](el('path',{class:'lnk'+(main?' main':''),d:`M${x0} ${y0}C${m} ${y0} ${m} ${y1} ${x1} ${y1}`}))}}
 function draw(){$('#tip').hidden=true;mode==='fan'?drawFan():mode==='all'?drawAll():drawKin(mode)}
 function fit(anim=true){const w=fan.clientWidth,h=fan.clientHeight;if(!w)return;let b=layer.getBBox();const pan=!$('#panel').hidden&&w>1000?430:0,mob=w<760;const pw=w-pan-(mob?16:60),ph=h-(mob?200:w<=1240?210:150);
- if(mode==='fan'&&mob){const k=.62;return(anim?pz.go:pz.set)(w/2,h*.5,k)}
+ if(mode==='fan'&&mob){const k=.62;return(anim?pz.go:pz.set)(w/2,Math.max(h*.36,Math.min(h*.5,h-410)),k)}
  let k=Math.min(pw/b.width,ph/b.height,1.15);if(mode==='all'&&mob){const[x,y]=cells.mel;return(anim?pz.go:pz.set)(w/2-x*.6,h*.42-y*.6,.6)}if(mode!=='fan'&&mode!=='all')k=Math.max(k,mob?.6:.62);
  const x=k*b.width>pw?24-k*b.x:(w-pan)/2-k*(b.x+b.width/2),y=k*b.height>ph?Math.min(100-k*b.y,h*.42-k*(cells[ROOTS[mode]?.[1].at(-1)]?.[1]??0)):(mob?76:70)+ph/2-k*(b.y+b.height/2);(anim?pz.go:pz.set)(x,y,k)}
 function focus(id){if(id in ANC&&!shown(id)){unproven=true;draw();tools()}if(!(id in cells)&&id!=='mel'){let m=id in ANC?'fan':null;if(!m)for(const k in ROOTS){mode=k;draw();if(id in cells){m=k;break}}mode=m||'all';if(mode==='fan')gens=11;draw();tools()}
