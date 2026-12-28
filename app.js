@@ -36,7 +36,7 @@ const LINKG={};(function w(id,g){for(const k of['f','m']){const q=P[id][k];if(!q
 let unproven=true;const nm=p=>p.n+(p.conf==='trad'?' *':'');const shown=id=>unproven||!(LINKG[id]>2);
 const ini=p=>p.n.replace(/^(Prof|Dr|R)\. /,'').split(/[\s(]+/).filter(w=>/^[A-Z?]/.test(w)).map(w=>w[0]).slice(0,2).join('')||'?';
 const face=id=>`<span class="av" style="background:${TINT[P[id].line]}">${P[id].face?`<img src="face/${P[id].face}.jpg" alt="">`:ini(P[id])}</span>`;
-const yrs=p=>p.living?'':p.y;
+const yrs=p=>p.y;
 
 /* ---------- pan and zoom ---------- */
 function panzoom(svg,apply,min,max){
