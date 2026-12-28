@@ -15,7 +15,7 @@ An interactive family history shared by several relatives. Plain HTML, CSS and J
 
 ## Files
 - `people.js`: `PEOPLE`, keyed by id. `n` short name, `full`, `he` Hebrew name, `s` sex, `y` years shown, `b`/`d` birth and death year, `line` a David, b Sokal, c Wolf, d Keller, `f`/`m` parents' ids, `sp` spouse ids (list both ways), `living:1`, `story`, `facts` as `[date, place, title, detail, documentId]`, `src` sources, `notes` for doubts, `arts` document ids.
-- `archive.js`: `ART` documents, `PLACES`, `QUESTIONS` open conflicts, `RECORDS` what to look for next.
+- `archive.js`: `ART` documents, `PLACES`, `QUESTIONS` open conflicts, `RECORDS` what to look for next, `REPORTS` background accounts from outside sources, in our own words with a link.
 - A new document needs `img/<id>.jpg` and a thumbnail `th/<id>.jpg`. Portraits are in `face/`.
 
 ## Evidence rules

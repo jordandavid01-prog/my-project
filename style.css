@@ -56,6 +56,9 @@ dialog{border:0;padding:0;color:inherit}dialog::backdrop{background:#1a181480}
 .find{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:start;background:#c4d3b4;border-radius:22px;padding:34px}.find img{width:100%;border-radius:6px;display:block}.find h2{font-size:36px;margin-bottom:12px}.find p{font:400 18px/1.5 var(--serif);margin:0 0 14px}.find button{padding:0}
 .q{border-top:1px solid var(--line)}.q summary{display:flex;gap:14px;align-items:baseline;justify-content:space-between;padding:16px 2px;cursor:pointer;font:400 21px/1.25 var(--serif);list-style:none}.q summary::-webkit-details-marker{display:none}.q summary span{font:500 13px "Instrument Sans",sans-serif;background:#efede5;border-radius:99px;padding:4px 11px;flex:none}.q>div{padding:0 2px 22px;max-width:74ch}.q>div p{margin:0 0 10px}
 .recs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;padding:0;margin:0;list-style:none}.recs li{border-top:1px solid var(--line);padding:14px 0}.recs b{font:400 20px/1.2 var(--serif)}.recs p{margin:4px 0 0;color:#55514a}
+/* Too narrow for the menu and chart controls side by side: stack them. fit() in app.js uses the same width. */
+@media(max-width:1240px){#tools{bottom:78px}#panel{bottom:138px}.credit{bottom:134px}}
+@media(max-width:800px){#tools .fs{display:none}}
 @media(max-width:1000px){.four{grid-template-columns:repeat(2,minmax(0,1fr))}#key{display:none}}
 @media(max-width:760px){
 #brand{top:10px;left:10px}#tr{top:10px;right:10px}#tr kbd{display:none}#tr button{padding:0 15px}#tabs{left:8px;right:8px;bottom:10px;overflow-x:auto;justify-content:space-between}#tabs a{padding:9px 10px;font-size:14px}
