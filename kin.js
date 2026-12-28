@@ -33,7 +33,10 @@ function kinship(P){
   if(v===id)return v==='mel'?'The centre of this tree':'This is you';
   if(v==='mel'){const b=blood(v,id);if(b)return own+b}
   else{const r=relation(v,id);if(r)return cap(own+r)}
-  for(const s of spouses(id)){const r=v==='mel'?'':relation(v,s);return word(id,'Husband of ','Wife of ','Married to ')+P[s].n+(r?', '+own+r:'')}
+  // The page speaks as Mel by default, so his wife's side is described from her: “Renee’s grandfather”
+  const hers=k=>{for(const s of spouses(v))if(s!==k){const b=blood(s,k);if(b)return P[s].n.split(' ')[0]+'’s '+b}return''};
+  if(v==='mel'&&hers(id))return hers(id);
+  for(const s of spouses(id)){const h=v==='mel'&&!blood(v,s)&&hers(s);if(h)return word(id,'Husband of ','Wife of ','Married to ')+P[s].n+', '+h;const r=v==='mel'?'':relation(v,s);return word(id,'Husband of ','Wife of ','Married to ')+P[s].n+(r?', '+own+r:'')}
   return''}
  function line(v,id){ // everyone on the way from id to v by descent, or null
   const n=nearest(v,id);if(!n)return null;const top=n[0];
