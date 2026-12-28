@@ -89,19 +89,46 @@ function drawFan(){
  const c=el('g',{class:'cell'});c.append(el('clipPath',{id:'cc'},el('circle',{r:56})),el('circle',{r:58,fill:'#fff'}),el('image',{href:'face/mel.jpg',x:-56,y:-56,width:112,height:112,'clip-path':'url(#cc)',preserveAspectRatio:'xMidYMid slice'}));
  const t=el('text',{y:84,'font-size':21});t.textContent='Mel David';c.append(t);const t2=el('text',{y:102,'font-size':12.5});t2.textContent='the centre of this tree';c.append(t2);act(c,()=>open('mel'),'Mel David');layer.append(c)}
 const ROOTS={mel:['Mel’s descendants',['mel']],david:['David',['chaya','fdavid']],sokal:['Sokal',['shmuela']],wolf:['Wolf & Krupka',['fkrupka']],keller:['Keller',['raisel','yeshaya']]};
+let desc=true;
+function tile(q,x,y,w,fill){ // one person's box, used by every chart except the fan
+ const o=P[q],g=el('g',{class:'node'+(o.conf==='trad'?' trad':'')+(sel===q?' sel':''),transform:`translate(${x} ${y})`});g.append(el('rect',{width:w,height:40,rx:12,...(fill?{style:'fill:'+fill}:{})}));if(!fill)g.append(el('rect',{x:0,y:8,width:4,height:24,rx:2,style:`fill:${TINT[o.line]};stroke:none`}));
+ const t=el('text',{x:14,y:yrs(o)?17:25}),N=nm(o);let s=N;cv.font='15px Newsreader, Georgia, serif';while(cv.measureText(s).width>w-24)s=s.slice(0,-2);t.textContent=s===N?s:s+'…';g.append(t);if(yrs(o)){const z=el('text',{x:14,y:32,class:'yr'});z.textContent=yrs(o);g.append(z)}
+ act(g,()=>open(q),(o.full||o.n)+(o.conf==='trad'?' (not confirmed lineage)':''));layer.append(g);cells[q]??=[x+w/2,y+20,1]}
 function drawKin(k){
  layer.replaceChildren();cells={};const root=ROOTS[k][1].at(-1);let row=0,W=228;const links=el('g');layer.append(links);
- const seen=new Set,node=(id,d)=>{seen.add(id);const p=P[id],ch=id==='mel'&&k!=='mel'?[]:kids(id).filter(c=>!seen.has(c)),ys=ch.map(c=>node(c,d+1)),sp=(p.sp||[]).filter(s=>!(P[s].f&&!0&&seen.has(s))),h=46+sp.length*0;const y=ys.length?(ys[0]+ys.at(-1))/2:(row+=sp.length?86:58,row-(sp.length?86:58));
-  const x=d*(W+58),mk=(q,yy,w)=>{const o=P[q],g=el('g',{class:'node'+(sel===q?' sel':''),transform:`translate(${x} ${yy})`});g.append(el('rect',{width:w,height:40,rx:12}),el('rect',{x:0,y:8,width:4,height:24,rx:2,style:`fill:${TINT[o.line]};stroke:none`}));const t=el('text',{x:14,y:yrs(o)?17:25});const N=nm(o);let s=N;cv.font='15px Newsreader, Georgia, serif';while(cv.measureText(s).width>w-24)s=s.slice(0,-2);t.textContent=s===N?s:s+'…';g.append(t);if(yrs(o)){const z=el('text',{x:14,y:32,class:'yr'});z.textContent=yrs(o);g.append(z)}act(g,()=>open(q),(o.full||o.n)+(o.conf==='trad'?' (not confirmed lineage)':''));layer.append(g);cells[q]??=[x+w/2,yy+20,1]};row=Math.max(row,y+(1+sp.length)*43+15);
+ const seen=new Set,node=(id,d)=>{seen.add(id);const p=P[id],ch=id==='mel'&&k!=='mel'&&!desc?[]:kids(id).filter(c=>!seen.has(c)),ys=ch.map(c=>node(c,d+1)),sp=(p.sp||[]).filter(s=>!(P[s].f&&!0&&seen.has(s))),h=46+sp.length*0;const y=ys.length?(ys[0]+ys.at(-1))/2:(row+=sp.length?86:58,row-(sp.length?86:58));
+  const x=d*(W+58),mk=(q,yy,w)=>tile(q,x,yy,w);row=Math.max(row,y+(1+sp.length)*43+15);
   mk(id,y,W);sp.forEach((s,i)=>mk(s,y+(i+1)*43,W-18));
   ys.forEach(cy=>{const x0=x+W,x1=x+W+58;links.append(el('path',{class:'lnk',d:`M${x0} ${y+20}C${x0+30} ${y+20} ${x1-30} ${cy+20} ${x1} ${cy+20}`}))});return y};
  node(root,0)}
-function draw(){mode==='fan'?drawFan():drawKin(mode)}
+/* Everyone at once. Each column is a generation, with Mel's in the middle. Each person is drawn once. */
+const SIDE={josef:['David','a'],gisella:['Sokal','b'],tzvi:['Wolf & Krupka','c'],rivka:['Keller','d']};
+const DEEP={};(function w(id,d){if(!id||DEEP[id]>=d)return;DEEP[id]=d;w(P[id].f,d+1);w(P[id].m,d+1)})('mel',0);
+function drawAll(){
+ layer.replaceChildren();cells={};const W=228,STEP=W+58,pos={},done=new Set,joins=[],links=el('g');let row=0;layer.append(links);
+ const free=a=>[...new Set(a)].filter(q=>q&&!done.has(q)),take=q=>(done.add(q),q);
+ const stack=(ids,c,y)=>{ids.forEach((q,i)=>{const x=c*STEP,yy=y+i*43;pos[q]=[x,yy];tile(q,x,yy,i?W-18:W,P[q].line?mix(TINT[P[q].line],.25):'#e2ddd0')});row=Math.max(row,y+ids.length*43+15)};
+ const down=(id,c,inlaws)=>{const ids=[take(id),...free(P[id].sp||[]).map(take)],top=row,ys=free(ids.flatMap(kids)).map(k=>{joins.push([id,k]);return down(k,c+1,inlaws)}),y=ys.length?(ys[0]+ys.at(-1))/2:top;
+  ids.slice(1).forEach(q=>{if(P[q].f||P[q].m)inlaws.push([q,c])});stack(ids,c,y);return y};
+ const above=(id,c)=>{ // the parents of id, their other children, and everyone before them
+  const par=[P[id].f,P[id].m].filter(known);if(!par.length)return;joins.push([par[0],id]);if(par.some(q=>done.has(q)))return;
+  par.forEach(take);const ids=[...par,...free(par.flatMap(q=>P[q].sp||[])).map(take)],col=Math.min(...par.map(q=>q in DEEP?-DEEP[q]:c-1));
+  const side=q=>{const n=layer.childNodes.length;if(SIDE[q])row+=60;above(q,col);if(!SIDE[q])return;
+   const b=[...layer.childNodes].slice(n).filter(e=>e.matches('.node')).map(e=>e.getAttribute('transform').match(/-?[\d.]+/g).map(Number));if(!b.length)return;
+   const ys=b.map(p=>p[1]),t=el('text',{class:'side',x:Math.max(...b.map(p=>p[0]))+W+90,y:(Math.min(...ys)+Math.max(...ys))/2+60,style:'fill:'+DARK[SIDE[q][1]]});t.textContent=SIDE[q][0];layer.append(t);row+=60};
+  if(P[id].f&&par.includes(P[id].f))side(P[id].f);
+  const inlaws=[],top=row,ys=free(ids.flatMap(kids)).map(k=>{joins.push([kids(par[0]).includes(k)?par[0]:ids.find(q=>kids(q).includes(k)),k]);return down(k,col+1,inlaws)});stack(ids,col,ys.length?(ys[0]+ys.at(-1))/2:top);
+  if(P[id].m&&par.includes(P[id].m))side(P[id].m);
+  for(const q of inlaws)above(...q)}; // last, because a wife can also be a cousin already placed above
+ above('mel',0);
+ {const b=['mel',...Object.keys(P).filter(q=>'mel'in up(q))].map(q=>pos[q]),ys=b.map(p=>p[1]),t=el('text',{class:'side',x:Math.max(...b.map(p=>p[0]))+W+90,y:(Math.min(...ys)+Math.max(...ys))/2+60,style:'fill:#5f5b52'});t.textContent='Mel’s family';layer.append(t)}
+ for(const[a,b]of joins){if(!pos[a]||!pos[b])continue;const x0=pos[a][0]+W,y0=pos[a][1]+20,[x1,y]=pos[b],y1=y+20,m=(x0+x1)/2,main=b in ANC;links[main?'append':'prepend'](el('path',{class:'lnk'+(main?' main':''),d:`M${x0} ${y0}C${m} ${y0} ${m} ${y1} ${x1} ${y1}`}))}}
+function draw(){$('#tip').hidden=true;mode==='fan'?drawFan():mode==='all'?drawAll():drawKin(mode)}
 function fit(anim=true){const w=fan.clientWidth,h=fan.clientHeight;if(!w)return;let b=layer.getBBox();const pan=!$('#panel').hidden&&w>1000?430:0,mob=w<760;const pw=w-pan-(mob?16:60),ph=h-(mob?200:w<=1240?210:150);
  if(mode==='fan'&&mob){const k=.62;return(anim?pz.go:pz.set)(w/2,h*.62,k)}
- let k=Math.min(pw/b.width,ph/b.height,1.15);if(mode!=='fan')k=Math.max(k,mob?.6:.62);
- const x=k*b.width>pw?24-k*b.x:(w-pan)/2-k*(b.x+b.width/2),y=k*b.height>ph?100-k*b.y:(mob?76:70)+ph/2-k*(b.y+b.height/2);(anim?pz.go:pz.set)(x,y,k)}
-function focus(id){if(id in ANC&&!shown(id)){unproven=true;draw();tools()}if(!(id in cells)&&id!=='mel'){let m=id in ANC?'fan':null;if(!m)for(const k in ROOTS){mode=k;draw();if(id in cells){m=k;break}}mode=m||'fan';if(mode==='fan')gens=11;draw();tools()}
+ let k=Math.min(pw/b.width,ph/b.height,1.15);if(mode==='all'&&mob){const[x,y]=cells.mel;return(anim?pz.go:pz.set)(w/2-x*.6,h*.42-y*.6,.6)}if(mode!=='fan'&&mode!=='all')k=Math.max(k,mob?.6:.62);
+ const x=k*b.width>pw?24-k*b.x:(w-pan)/2-k*(b.x+b.width/2),y=k*b.height>ph?Math.min(100-k*b.y,h*.42-k*(cells[ROOTS[mode]?.[1].at(-1)]?.[1]??0)):(mob?76:70)+ph/2-k*(b.y+b.height/2);(anim?pz.go:pz.set)(x,y,k)}
+function focus(id){if(id in ANC&&!shown(id)){unproven=true;draw();tools()}if(!(id in cells)&&id!=='mel'){let m=id in ANC?'fan':null;if(!m)for(const k in ROOTS){mode=k;draw();if(id in cells){m=k;break}}mode=m||'all';if(mode==='fan')gens=11;draw();tools()}
  const c=cells[id];if(!c)return fit();const[x,y]=c.length===3?c:xy(c[0],c[1]).map(Number),w=fan.clientWidth,h=fan.clientHeight,pan=w>1000&&!$('#panel').hidden?430:0,k=Math.max(pz.v.k,1.1);pz.go((w-pan)/2-x*k,(w<760?h*.17:h/2)-y*k,k)}
 
 /* ---------- panel ---------- */
@@ -185,12 +212,13 @@ function summary(){const n=Object.keys(P).length,g=l=>Object.values(P).filter(p=
 /* ---------- chrome ---------- */
 let view='tree';
 function tools(){const t=$('#tools'),z=`<div class="pill"><button data-z=".8" aria-label="Zoom out">−</button><output id="zoom"></output><button data-z="1.25" aria-label="Zoom in">+</button><button id="fit" aria-label="Fit to screen" title="Fit to screen">⌖</button></div><div class="pill fs"><button id="full" aria-label="Full screen" title="Full screen">⛶</button></div>`;
- $('#key').innerHTML=view==='tree'&&mode==='fan'?'<span><i></i>Record or family memory</span><span><i class="t"></i>* From the Yichus letter, not confirmed</span><span><i style="background:#fdfcf9;border:1px dotted #8c8877"></i>Not known yet</span>':'';
- if(view==='tree')t.innerHTML=`${mode==='fan'?`<div class="pill"><select id="gen" aria-label="Generations">${[3,4,5,6,8,11].map(n=>`<option value="${n}"${n===gens?' selected':''}>${n} generations</option>`).join('')}</select></div>`:''}${mode==='fan'?`<div class="pill"><button id="unp" aria-pressed="${unproven}">${unproven?'Hide':'Show'} unconfirmed</button></div>`:''}<div class="pill"><select id="mode" aria-label="Chart type"><option value="fan">Fan chart</option>${Object.entries(ROOTS).map(([k,v])=>`<option value="${k}"${k===mode?' selected':''}>${k==='mel'?v[0]:v[0]+' cousins'}</option>`).join('')}</select></div>`+z;
+ $('#key').innerHTML=view==='tree'&&mode==='fan'?'<span><i></i>Record or family memory</span><span><i class="t"></i>* From the Yichus letter, not confirmed</span><span><i style="background:#fdfcf9;border:1px dotted #8c8877"></i>Not known yet</span>':view==='tree'&&mode==='all'?'<span>Each column is one generation</span><span><i class="d"></i>Mel’s direct line</span><span><i class="t"></i>* From the Yichus letter, not confirmed</span>':'';
+ if(view==='tree')t.innerHTML=`${mode==='fan'?`<div class="pill"><select id="gen" aria-label="Generations">${[3,4,5,6,8,11].map(n=>`<option value="${n}"${n===gens?' selected':''}>${n} generations</option>`).join('')}</select></div>`:''}${mode in ROOTS&&mode!=='mel'?`<div class="pill"><button id="desc" aria-pressed="${desc}">${desc?'Hide':'Show'} descendants</button></div>`:''}${mode==='fan'||mode==='all'?`<div class="pill"><button id="unp" aria-pressed="${unproven}">${unproven?'Hide':'Show'} unconfirmed</button></div>`:''}<div class="pill"><select id="mode" aria-label="Chart type"><option value="fan">Fan chart</option><option value="all"${mode==='all'?' selected':''}>Whole family</option>${Object.entries(ROOTS).map(([k,v])=>`<option value="${k}"${k===mode?' selected':''}>${k==='mel'?v[0]:v[0]+' cousins'}</option>`).join('')}</select></div>`+z;
  else if(view==='places')t.innerHTML=`<div class="pill"><select id="reg" aria-label="Region">${Object.keys(REG).map(r=>`<option>${r}</option>`).join('')}</select></div><div class="pill"><select id="era" aria-label="Years"><option value="">All years</option>${[['1600-1859','Before 1860'],['1860-1913','1860 – 1913'],['1914-1938','1914 – 1938'],['1939-1945','1939 – 1945'],['1946-2030','After 1945']].map(e=>`<option value="${e[0]}"${era===e[0]?' selected':''}>${e[1]}</option>`).join('')}</select></div>`+z;
  else{t.innerHTML='';return}
  const m=view==='places'?mz:pz;$('#zoom').textContent=Math.round(m.v.k*100)+'%';$$('[data-z]',t).forEach(b=>b.onclick=()=>m.by(+b.dataset.z));$('#fit').onclick=()=>view==='places'?frame(PLACES.filter(REG[$('#reg').value])):fit();
  if($('#unp'))$('#unp').onclick=()=>{unproven=!unproven;draw();tools();fit()};
+ if($('#desc'))$('#desc').onclick=()=>{desc=!desc;draw();tools();fit()};
  $('#full').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.().catch(()=>{})};
  const on=(s,f)=>{const e=$(s);if(e)e.onchange=()=>f(e.value)};on('#gen',v=>{gens=+v;draw();fit()});on('#mode',v=>{mode=v;draw();tools();fit()});on('#reg',v=>frame(PLACES.filter(REG[v])));on('#era',v=>{era=v;drawPins()})}
 const BUILD={artifacts:gallery,timeline,summary},built={};
