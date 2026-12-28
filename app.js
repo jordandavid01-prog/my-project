@@ -236,10 +236,20 @@ function whoLabel(){whoB.textContent=me==='mel'?'Who are you?':'You: '+first(me)
 function whoList(){const w=norm($('#whoq').value).split(/\s+/).filter(Boolean),l=Object.keys(P).filter(k=>k!=='mel'&&(w.length?w.every(x=>norm([P[k].n,P[k].full].join(' ')).includes(x)):P[k].living)).slice(0,40);
  $('#whol').innerHTML=(me!=='mel'?`<button data-me="mel">${face('mel')}<span>Go back to Mel’s view<small>Relationships described from Mel</small></span></button>`:'')+(l.map(k=>`<button data-me="${k}"${k===me?' class="on" aria-current="true"':''}>${face(k)}<span>${P[k].full||P[k].n}<small>${KIN.describe('mel',k)}</small></span></button>`).join('')||'<p style="padding:8px 14px">Nobody by that name is in the tree yet.</p>')}
 function setMe(id){me=id;$('#tip').hidden=true;try{id==='mel'?localStorage.removeItem('me'):localStorage.setItem('me',id)}catch{}
- whoLabel();who.close();const tab=$('[role=tab][aria-selected=true]',panel)?.textContent;if(!panel.hidden&&sel)open(sel,tab);else if(view==='tree')draw()}
-whoB.onclick=()=>{$('#whoq').value='';whoList();who.showModal()};$('#whoq').oninput=whoList;$('#whol').onclick=e=>{const b=e.target.closest('[data-me]');if(b)setMe(b.dataset.me)};whoLabel();
+ whoLabel();who.close();say(me==='mel'?'Relationships are described from Mel again.':`Hello ${first(me)}. Tap anyone to see how they are related to you.`);const tab=$('[role=tab][aria-selected=true]',panel)?.textContent;if(!panel.hidden&&sel)open(sel,tab);else if(view==='tree')draw()}
+whoB.onclick=()=>{$('#whoq').value='';whoList();who.showModal();$('#whol').scrollTop=0};$('#whox').onclick=()=>who.close();$('#whoq').oninput=whoList;$('#whol').onclick=e=>{const b=e.target.closest('[data-me]');if(b)setMe(b.dataset.me)};whoLabel();
 
 /* corrections: the page keeps nothing, so it hands over text to send */
 function fixer(about=''){const d=$('#fix');d.innerHTML=`<h2>Add or correct something</h2><p>Write what you know and how you know it. Then copy it and send it to whoever shared this page with you. Nothing is sent from here.</p><textarea id="fixt" aria-label="Your note"></textarea><div class="row" style="margin-bottom:0"><button class="btn" id="copy">Copy note</button><button class="btn l" id="fixx">Close</button></div>`;$('#fixt').value=about?`About: ${about}\n\nWhat should change:\n\nHow I know:\n`:'Who or what this is about:\n\nWhat I know:\n\nHow I know:\n';$('#fixx').onclick=()=>d.close();$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText($('#fixt').value);$('#copy').textContent='Copied'}catch{$('#fixt').select();$('#copy').textContent='Press ⌘C or Ctrl+C'}};d.showModal()}
 $('#add').onclick=()=>fixer(sel?P[sel].full||P[sel].n:'');
 route();document.fonts?.ready.then(()=>{if(view==='tree')draw()});
+let sayT;function say(t){const s=$('#said');s.textContent=t;s.hidden=false;clearTimeout(sayT);sayT=setTimeout(()=>s.hidden=true,4500)}
+
+/* Phones keep an old copy of the page open for days. When someone comes back, ask the site when it last changed
+   and reload once if this copy is older. GitHub Pages gives every file the same date each time it publishes. */
+async function fresh(){if(!/^https/.test(location.protocol)||document.hidden||$('dialog[open]'))return;
+ try{const r=await fetch(location.pathname,{method:'HEAD',cache:'no-store'}),now=Date.parse(r.headers.get('last-modified')),mine=Date.parse(document.lastModified);
+ if(!r.ok||!(now>mine)||sessionStorage.getItem('fresh')===String(now))return;
+ await Promise.all([location.pathname,'style.css',...[...document.scripts].map(s=>s.getAttribute('src')).filter(Boolean)].map(f=>fetch(f,{cache:'reload'})));
+ sessionStorage.setItem('fresh',String(now));location.reload()}catch{}}
+fresh();document.addEventListener('visibilitychange',fresh);addEventListener('pageshow',e=>{if(e.persisted)fresh()});
