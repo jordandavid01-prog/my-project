@@ -7,7 +7,7 @@ mel:{n:'Mel David',full:'Melvin “Mel” David',s:'m',y:'born 1935',b:1935,line
  facts:[['17 Jan 1948','Williamsburg, Brooklyn','Bar mitzvah','At the Hebrew School of Williamsburg, 310 South 1st Street. A cousin remembered hearing on the radio that same day that the “Lamed-Heh”, the convoy of 35, had been killed on the way to Gush Etzion.','barmitz']],
  arts:['family1938','barmitz','porch67']},
 // Mel's descendants. Living people: names and birth years, nothing else. Children go by first name only.
-renee:{n:'Renee David',full:'Renee “Ricki” Cohen David',s:'f',y:'born 1938',b:1938,line:'',sp:['mel'],living:1,conf:'mem',story:'Married Mel David.',src:['Named by the family, December 2026']},
+renee:{n:'Renee Cohen David',full:'Renee “Ricki” Cohen David',s:'f',y:'born 1938',b:1938,line:'',sp:['mel'],living:1,conf:'mem',story:'Married Mel David.',src:['Named by the family, December 2026']},
 steven:{n:'Steven David',s:'m',y:'born 1962',b:1962,line:'',f:'mel',m:'renee',sp:['eileen'],living:1,conf:'mem',src:['Named by the family, December 2026']},
 eileen:{n:'Eileen Newman',y:'born 1963',b:1963,line:'',sp:['steven'],living:1,conf:'mem',story:'Married Steven David.',src:['Named by the family, December 2026']},
 jonathan:{n:'Jonathan David',s:'m',y:'born 1962',b:1962,line:'',f:'mel',m:'renee',sp:['deborah'],living:1,conf:'mem',src:['Named by the family, December 2026']},

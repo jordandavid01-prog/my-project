@@ -88,10 +88,10 @@ function drawFan(){
  put('mel',0,-S,S);
  const c=el('g',{class:'cell'});c.append(el('clipPath',{id:'cc'},el('circle',{r:56})),el('circle',{r:58,fill:'#fff'}),el('image',{href:'face/mel.jpg',x:-56,y:-56,width:112,height:112,'clip-path':'url(#cc)',preserveAspectRatio:'xMidYMid slice'}));
  const t=el('text',{y:80,'font-size':21});t.textContent='Mel David';c.append(t);act(c,()=>open('mel'),'Mel David');layer.append(c);
- const w=el('g',{class:'cell'}),t2=el('text',{y:103,'font-size':21});t2.textContent='& Renee David';w.append(el('rect',{x:-66,y:86,width:132,height:24,fill:'transparent'}),t2);act(w,()=>open('renee'),P.renee.full);layer.append(w);cells.renee=[98,Math.PI];
+ const w=el('g',{class:'cell'}),t2=el('text',{y:103,'font-size':21});t2.textContent='& '+P.renee.n;w.append(el('rect',{x:-100,y:86,width:200,height:24,fill:'transparent'}),t2);act(w,()=>open('renee'),P.renee.full);layer.append(w);cells.renee=[98,Math.PI];
  drawDown()}
 /* Mel's descendants, in the open part of the fan below him. Oldest on the left; a husband or wife has the slice beside. */
-const SONS={steven:'#d3c8e3',jonathan:'#b9dad5',michael:'#f0cda9'},DOWN=[132,214,302,382];
+const SONS={steven:'#d3c8e3',jonathan:'#b9dad5',michael:'#f0cda9'},DOWN=[150,232,320,400];
 function drawDown(){
  const pair=id=>[id,...(P[id].sp||[])],units=id=>Math.max(pair(id).length,kids(id).reduce((n,k)=>n+units(k),0)*(kids(id).some(k=>kids(k).length||P[k].sp)?1:.85));
  const put=(id,d,a,step,tint)=>{const w=units(id)*step,ids=pair(id);
