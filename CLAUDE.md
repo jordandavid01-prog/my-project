@@ -15,7 +15,7 @@ An interactive family history shared by several relatives. Plain HTML, CSS and J
 
 ## Files
 - `people.js`: `PEOPLE`, keyed by id. `n` short name, `full`, `he` Hebrew name, `s` sex, `y` years shown, `b`/`d` birth and death year, `line` a David, b Sokal, c Wolf, d Keller, and on Renee's side e Cohen, f Bernstein, g Kaplan, h Mishelevich, `f`/`m` parents' ids, `sp` spouse ids (list both ways), `living:1`, `story`, `facts` as `[date, place, title, detail, documentId]`, `src` sources, `notes` for doubts, `arts` document ids.
-- `archive.js`: `ART` documents, `PLACES`, `QUESTIONS` open conflicts, `RECORDS` what to look for next, `REPORTS` background accounts from outside sources, in our own words with a link.
+- `archive.js`: `ART` documents, `PLACES`, `QUESTIONS` open conflicts, `RECORDS` what to look for next, `OLDPICS` and `OLDLINKS` old public pictures of each place (say “general view” unless a caption names our address, and check the picture is free to reuse), `REPORTS` background accounts from outside sources, in our own words with a link.
 - `kin.js`: works out how any two people are related. It uses only the `s` recorded for a person, never a guess. "Who are you?" on the site stores the choice on that device only, and offers only people with `living:1`.
 - `fresh()` at the end of `app.js`: when someone comes back to an open tab, it reloads the page once if the site has been published since. It needs no version numbers.
 - `SHELVES`, at the end of `archive.js`, sorts documents by kind for the Artifacts page. Add a document to `SHELF_OF` when its kind would put it on the wrong shelf, for example a ship's list, whose kind is Record. `START` is the row of highlights.

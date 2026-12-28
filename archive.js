@@ -204,6 +204,111 @@ const PLACES=[
 ['Tel Aviv',32.0853,34.7818,0,'Israel. Home of Zvi Yavetz’s university. Hilda, Fanny, Uzu and Marta also settled in Israel, though the notes do not always say where.',['yavetz','hilda','fanny','uzi','marta'],1945,2015]
 ];
 
+/* Old views of the places. [image, title, note, link, source]. Never claim a house unless the caption does. */
+const OLDPICS={
+ "Czernowitz": [
+  [
+   "pl-pruth",
+   "The bridge over the Prut",
+   "Postcard captioned “Pruth-Brücke”, about 1908. Zuczka and Sadagura are across this river, north of the city.",
+   "https://czernowitz.ehpes.com/czernowitz8/list-postcards/index.htm",
+   "Czernowitz-L postcard collection"
+  ],
+  [
+   "pl-bhf",
+   "The main railway station",
+   "Postcard captioned “Czernowitz Bahnhof”, probably from the 1910s. Pruthgasse is in this part of town, though the street itself is not in the picture.",
+   "https://czernowitz.ehpes.com/czernowitz7/album7/index.html",
+   "Album 7, ehpes.com"
+  ],
+  [
+   "pl-gym",
+   "The state Gymnasium",
+   "Postcard captioned “Staatsgymnasium”. Probably the building of Julius’s Liceul Aron Pumnul: the First Gymnasium is reported to have become a Romanian lyceum in 1919, and it stands about 60 metres from the family’s pin.",
+   "https://czernowitz.ehpes.com/czernowitz7/pp/index.html",
+   "Past and Present collection, ehpes.com"
+  ],
+  [
+   "pl-ring",
+   "The Ringplatz on market day",
+   "The central square and town hall. A postcard, dated 1918 by the collection.",
+   "https://czernowitz.ehpes.com/czernowitz8/list-postcards/index.htm",
+   "Czernowitz-L postcard collection"
+  ]
+ ],
+ "Zuczka": [
+  [
+   "pl-zuck",
+   "The sugar factory in Zuczka, 1902",
+   "Postcard captioned “Zuckerfabrik in Zuczka”, from the years when Josef leased the farm.",
+   "https://commons.wikimedia.org/wiki/File:Zuckerfabrik_in_Zuczka.jpg",
+   "Wikimedia Commons, public domain"
+  ]
+ ],
+ "Sadagura": [
+  [
+   "pl-pferd",
+   "The horse-drawn car to Sadagura",
+   "Postcard captioned “Pferdebahn Czernowitz–Sadagóra”, the horse-drawn service between the city and the town.",
+   "https://czernowitz.ehpes.com/czernowitz8/list-postcards/index.htm",
+   "Czernowitz-L postcard collection"
+  ]
+ ]
+};
+const OLDLINKS={
+ "Czernowitz": [
+  [
+   "The old Jewish quarter and the ghetto streets",
+   "https://czernowitz.ehpes.com/czernowitz6/ghetto/index.html",
+   "30 pictures, old and recent. No. 24 is the Judengasse in the 1920s. Kellergasse was inside the ghetto."
+  ],
+  [
+   "Bathers on the Prut before 1945",
+   "https://czernowitz.ehpes.com/czernowitz6/pruth/index.html",
+   "27 snapshots of local people. Worth a look for faces the family knows."
+  ],
+  [
+   "The Prut valley with Schlossmann’s mill",
+   "https://czernowitz.ehpes.com/czernowitz7/album18/index.html",
+   "In album 18: a view over the low part of town, the railway and the river."
+  ],
+  [
+   "Then and now, side by side",
+   "https://czernowitz.ehpes.com/czernowitz7/pp/index.html",
+   "The same buildings, a century apart."
+  ]
+ ],
+ "Zuczka": [
+  [
+   "Zuczka railway station, 1900",
+   "https://commons.wikimedia.org/wiki/File:Zuczka._Bahnhof.jpg",
+   "The village’s own station, dated to the year Mendel was born here."
+  ],
+  [
+   "The sugar factory in ruins",
+   "https://czernowitz.ehpes.com/czernowitz7/album5/index.html",
+   "In album 5, no. 39. The picture has no caption, but the building looks the same."
+  ]
+ ],
+ "Sadagura": [
+  [
+   "Historic photographs of Sadagura",
+   "https://kehilalinks.jewishgen.org/sadgura/histphoto.html",
+   "The market, the rebbe’s palace and his synagogue, on JewishGen."
+  ],
+  [
+   "The market square, 1906 to 1918",
+   "https://commons.wikimedia.org/wiki/File:Sadag%C3%B3ra._-_Marktplatz.jpg",
+   "Around the years when Fanny was a child here."
+  ],
+  [
+   "Family photographs from Sadagura",
+   "https://kehilalinks.jewishgen.org/sadgura/famindex.html",
+   "Named families and school groups. The index does not list a David or a Schwartz."
+  ]
+ ]
+};
+
 const CONTEXT=[[1775,'Austria takes Bukovina from Ottoman-ruled Moldavia'],[1914,'World War I begins. Czernowitz changes hands several times, and Galician Jews flee west'],[1918,'Austria-Hungary collapses. Czernowitz becomes Romanian, and Sokoliki becomes Polish'],[1924,'New US quotas all but close the door to Eastern European immigrants'],[1940,'The Soviet Union annexes northern Bukovina'],[1940,'Germany invades Belgium on 10 May'],[1941,'Romanian and German forces retake Czernowitz in July. The ghetto is set up on 11 October'],[1942,'22 June: about 650 Jews from Lutowiska and nearby villages are shot'],[1948,'The State of Israel is founded']];
 
 const QUESTIONS=[
