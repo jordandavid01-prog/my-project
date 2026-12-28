@@ -80,3 +80,9 @@ dialog{border:0;padding:0;color:inherit}dialog::backdrop{background:#1a181480}
 .cell.me path{stroke:var(--ink);stroke-width:2.6}.node.me rect:first-child{stroke:var(--ink);stroke-width:2.4}
 @media(max-width:760px){#whob{position:absolute;top:52px;right:0;white-space:nowrap}}
 #whol .av,#whol .av img{width:38px;height:38px;font-size:15px}
+#who h2:focus{outline:0}#whox{position:absolute;top:18px;right:16px;width:44px;height:44px;border-radius:50%;background:#efede5;font-size:24px;line-height:1}#whol small{line-height:1.35}
+#said{position:fixed;left:50%;bottom:150px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);background:var(--ink);color:#fff;border-radius:16px;padding:12px 18px;z-index:9;text-align:center}#said[hidden]{display:none}
+/* On a phone the list fills the screen, with the search box at the top so the keyboard never covers it */
+@media(max-width:760px){#who{width:100%;max-width:100%;height:100dvh;max-height:none;margin:0;border-radius:0;padding:20px 12px 0}#who[open]{display:flex;flex-direction:column}#who h2{margin-right:60px}#who p{font-size:15px;margin-bottom:12px}#whol{flex:1;max-height:none;min-height:0;padding-bottom:28px;overscroll-behavior:contain}#whol button{min-height:56px;font-size:17px}#said{bottom:auto;top:112px}}
+/* Two rows of chart controls on a phone instead of three, so they cover less of the tree */
+@media(max-width:760px){#tools{left:10px;gap:6px}#tools select{font-size:14px;padding:8px 4px}#tools output{display:none}#tools button{min-width:40px;padding:0 6px}#tools .pill{padding:0 4px}#unp{padding:0 12px!important;font-size:14px}}
