@@ -200,7 +200,7 @@ const PLACES=[
 ['Haifa',32.794,34.9896,0,'Israel. David Kaplan and his son Yisroel lived in Hadar HaCarmel.',['davidk','yisroelk'],1934,1974],
 ['Gelvonai',55.06,24.69,1,'Lithuania. Zalman Pinchas Kaplan was its rabbi. Malka’s passport says she was born here.',['zalman','davidk','malkak'],1870,1914],
 ['Ariogala',55.262,23.477,0,'Lithuania. Home of the Mishelevich family, and of David and Golda before 1914.',['golda','menachemm','matle','minda','malkak','yakovk'],1870,1941],
-['Slonim',53.093,25.319,0,'Belarus. The Oppenheims’ town. Dovid left it for Jerusalem, and his parents stayed.',['dovido','yitznahum','estherfr'],1830,1890],
+['Slonim',53.093,25.319,0,'Belarus. The Oppenheims’ town, which Dovid left for Jerusalem.',['dovido','yitznahum','estherfr'],1830,1890],
 ['Uzda',53.466,27.213,0,'Belarus, near Minsk. The Bernsteins’ town before 1852.',['moshedov','mordgad','breina','mordechaiuz'],1800,1852],
 ['Šėta',55.283,24.25,0,'Lithuania. In Yiddish, Shat. Meir Michel Rabinowitz was its rabbi, as his grandfather had been, and as his son Shlomo was after him. Zalman Pinchas Kaplan married here, and Ephraim was born here.',['meirmichel','shmuelkatan','chayamalkar','zalman','ephraimk','shlomorab','rachelm'],1800,1933],
 ['Panevėžys',55.733,24.35,0,'Lithuania. In Yiddish, Ponevezh. Zalman Pinchas Kaplan was born here.',['zalman','yehudaleibk'],1840,1871],
