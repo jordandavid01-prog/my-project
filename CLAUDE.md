@@ -24,7 +24,7 @@ An interactive family history shared by several relatives. Plain HTML, CSS and J
 
 ## Evidence rules
 1. No fact without a source. Never invent a record, archive reference or citation. If nobody has seen it, it is not a fact in the tree.
-2. Every link starts unproven. Grade each one Proven, Probable, Possible, Unresolved or Disproven, and say why. An index, its transcription and its image count as one source.
+2. Every link starts unproven. Grade each one Proven, Probable, Possible, Needs confirming or Disproven, and say why. `MEANS` in `evidence.js` says what each means: keep to it. An index, its transcription and its image count as one source.
 3. Read the original image wherever one exists, not only the index. Quote the key words and save a crop as `img/crop-<id>.jpg`.
 4. Unproven candidates go in `LEADS`, with a claim, a caution and the record that would settle it.
 5. When a line stalls, widen out: siblings, witnesses, neighbours, the next town, a wider date range. Add those relatives too.
@@ -37,8 +37,9 @@ Also: never merge two people because their names match, and never fill a gap wit
 ### Where it lives
 - `evidence.js`: `GRADES` (each link to a parent), `PROOFS`, `LEADS`, `LETTER`, `CHECKED`.
 - `conf` in `people.js` says what names a person, not whether the link is proven: `doc` a record or dated photograph, `idx` an index entry only, `rep` reported by the genealogist and not seen, `mem` family memory, `pub` a published account whose own sources we have not seen, `trad` the Yichus letter.
-- Links with no entry in `GRADES` are ungraded. Treat them as unproven.
-- Names from the Yichus letter are shown on the tree with a star and a dashed border, meaning "not confirmed lineage" (`conf:'trad'`). Keep that mark until a record confirms the link. `LETTER` lists everyone the letter names. "Hide unconfirmed" removes those whose weakest link is Unresolved.
+- `gradeOf` gives every link a grade. One that rests only on family notes, with no entry in `GRADES`, shows as Needs confirming. One that rests on a record must have an entry, and `check.js` insists on it.
+- A name match, even with the same birthday, is not enough to tie a record to a person. It also needs a named relative or a known address. Otherwise it goes in `LEADS`.
+- Names from the Yichus letter are shown on the tree with a star and a dashed border, meaning no record confirms them yet (`conf:'trad'`), and so is anyone whose link is graded Needs confirming. Keep that mark until a record confirms the link. `LETTER` lists everyone the letter names. "Hide unconfirmed" removes those whose weakest link is Needs confirming.
 
 ## Checking a change
 - `node check.js` should print `lint []`, `grades []` and `kin []`.

@@ -101,3 +101,5 @@ dialog{border:0;padding:0;color:inherit}dialog::backdrop{background:#1a181480}
 .old{margin:14px 0 18px}.old img{width:100%;display:block;border-radius:8px;background:#efede5}.old figcaption{font-size:14px;color:var(--mut);padding-top:7px;line-height:1.45}.old b{color:var(--ink);font-weight:600}.oldl{padding-left:18px;font-size:15px;line-height:1.5}.oldl li{margin:6px 0}
 /* A portrait nobody has confirmed: dashed, like unconfirmed names on the tree */
 .av.maybe{outline:1.5px dashed #8c8877;outline-offset:2px}
+
+#labels{scroll-margin-top:130px}
