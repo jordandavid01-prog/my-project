@@ -24,7 +24,7 @@ An interactive family history shared by several relatives. Plain HTML, CSS and J
 
 ## Evidence rules
 1. No fact without a source. Never invent a record, archive reference or citation. If nobody has seen it, it is not a fact in the tree.
-2. Every link starts unproven. Grade each one Proven, Probable, Possible, Needs confirming or Disproven, and say why. `MEANS` in `evidence.js` says what each means: keep to it. An index, its transcription and its image count as one source.
+2. Every link starts unproven. Grade each one Proven, Probable, Possible or Needs confirming, and say why. Take anything disproven off the site (the family’s choice, December 2026) and say so in the commit message. `MEANS` in `evidence.js` says what each means: keep to it. An index, its transcription and its image count as one source.
 3. Read the original image wherever one exists, not only the index. Quote the key words and save a crop as `img/crop-<id>.jpg`.
 4. Unproven candidates go in `LEADS`, with a claim, a caution and the record that would settle it.
 5. When a line stalls, widen out: siblings, witnesses, neighbours, the next town, a wider date range. Add those relatives too.
