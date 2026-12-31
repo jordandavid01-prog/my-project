@@ -203,6 +203,8 @@ const PLACES=[
 ['Bandol',43.1355,5.7525,0,'France, on the coast east of Marseille. Malka and the girls lived here until 1942.',['malkak','renee','geri'],1940,1942],
 ['Marseille',43.2965,5.3698,0,'France. The American consulate here issued the Cohens’ visas on 14 April 1942, and they left Europe from its port.',['moshec','malkak','renee','geri'],1941,1942],
 ['Casablanca',33.5731,-7.5898,0,'Morocco. The Cohens waited here about two weeks, and sailed for New York on the Guiné on 20 May 1942.',['moshec','malkak','renee','geri'],1942,1942],
+['San Diego',32.7157,-117.1611,0,'California. Geri and Irving lived here, and Geri came back in 2023.',['geri','irvings'],1980,2026],
+['Saddle Brook',40.8940,-74.0797,0,'New Jersey. Geri and Irving are buried side by side at Riverside Cemetery.',['geri','irvings'],2009,2026],
 ['Comps-sur-Artuby',43.713,6.507,0,'France. The mountain village where Moshe was made to live.',['moshec'],1941,1942],
 ['Haifa',32.794,34.9896,0,'Israel. David Kaplan and his son Yisroel lived in Hadar HaCarmel.',['davidk','yisroelk'],1934,1974],
 ['Gelvonai',55.06,24.69,1,'Lithuania. Zalman Pinchas Kaplan was its rabbi. Malka’s passport says she was born here.',['zalman','davidk','malkak'],1870,1914],
